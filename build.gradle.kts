@@ -13,5 +13,8 @@ tasks.register<Sync>("site") {
         into("configurationchanges") {
             from(project(":talks:configurationChanges").tasks.named("wasmJsBrowserDistribution"))
         }
+        into("formalverification") {
+            from(project(":talks:formalVerification").tasks.named("wasmJsBrowserDistribution"))
+        }
     }
 }
