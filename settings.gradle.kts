@@ -23,4 +23,5 @@ include(
     ":website",
     ":datasync",
     ":talks:configurationChanges",
+    ":talks:formalVerification",
 )
