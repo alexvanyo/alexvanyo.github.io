@@ -91,7 +91,7 @@ fun StoryboardBuilder.Scene08_MergesortImplScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Pure, total functions \u2014 no hidden side effects or uncaught exceptions"),
+                        llmGenerated("Pure, total functions: every input halts and returns a value, with no side effects or exceptions"),
                         style = MaterialTheme.typography.h6,
                     )
                 }

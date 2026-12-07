@@ -13,11 +13,11 @@ import theme.jetBrainsMono
 
 fun StoryboardBuilder.Scene23_Workflow3TcbScene() {
     HeaderBodySceneTemplate(
-        header = llmGenerated("Workflow 3: What's in the TCB?"),
+        header = llmGenerated("Workflow 3: Trusted Computing Base"),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             BulletText(
-                llmGenerated("TCB: Lean kernel + spec + Lean JVM semantic model (+ JVM/ART runtime)"),
+                llmGenerated("Trusted Computing Base: Lean kernel + spec + Lean JVM semantic model (+ JVM/ART runtime)"),
                 style = MaterialTheme.typography.h5,
                 color = LocalHighlightColor.current.invoke(),
             )
@@ -25,7 +25,7 @@ fun StoryboardBuilder.Scene23_Workflow3TcbScene() {
                 llmGenerated(
                     buildAnnotatedString {
                         withStyle(SpanStyle(fontFamily = jetBrainsMono)) { append("kotlinc") }
-                        append(" and the Kotlin source itself drop out of the TCB!")
+                        append(" and the Kotlin source itself drop out of the Trusted Computing Base!")
                     }
                 ),
                 style = MaterialTheme.typography.h5,

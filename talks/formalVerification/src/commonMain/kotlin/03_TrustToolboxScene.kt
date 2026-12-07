@@ -14,7 +14,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.layout.template.SceneEnter
 import dev.bnorm.storyboard.layout.template.SceneExit
@@ -33,13 +32,13 @@ fun StoryboardBuilder.Scene03_TrustToolboxScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("How do we usually trust a black box?"),
+                "How do we validate code?",
                 style = MaterialTheme.typography.h3,
             )
             Spacer(Modifier.height(32.dp))
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 BulletText(
-                    llmGenerated("Types & signatures \u2014 compile-time shape"),
+                    "Documentation: natural language descriptions",
                     style = MaterialTheme.typography.h5,
                 )
                 state.AnimatedVisibility(
@@ -47,7 +46,7 @@ fun StoryboardBuilder.Scene03_TrustToolboxScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Unit tests \u2014 specific point examples"),
+                        "Types & signatures: does it compile?",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -56,7 +55,7 @@ fun StoryboardBuilder.Scene03_TrustToolboxScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Property-based tests \u2014 sampled inputs"),
+                        "Unit tests: do specific inputs work?",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -65,7 +64,7 @@ fun StoryboardBuilder.Scene03_TrustToolboxScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Code review & documentation \u2014 human effort"),
+                        "Property-based tests: are invariants met across an execution?",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -74,7 +73,7 @@ fun StoryboardBuilder.Scene03_TrustToolboxScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Formal verification \u2014 machine-checked proofs for all inputs"),
+                        "Formal verification: machine-checked proofs",
                         style = MaterialTheme.typography.h5,
                         color = LocalHighlightColor.current.invoke(),
                     )

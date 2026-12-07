@@ -26,12 +26,12 @@ import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
 
-// Google Blue, Red, Yellow and Green
+// Material 3 Google Tonal: Sky Blue, Soft Coral, Warm Butter, Mint Green
 private val ACCENT_COLORS = listOf(
-    Color(0xFF4285F4),
-    Color(0xFFDB4437),
-    Color(0xFFF4B400),
-    Color(0xFF0F9D58),
+    Color(0xFF8AB4F8),
+    Color(0xFFF28B82),
+    Color(0xFFFDD663),
+    Color(0xFF81C995),
 )
 
 @Composable
@@ -86,13 +86,13 @@ fun createStoryboard(
                                     drawRect(
                                         brush = Brush.radialGradient(
                                             colorStops = arrayOf(
-                                                0.00f to highlightColor.copy(alpha = 0.22f),
-                                                0.38f to highlightColor.copy(alpha = 0.09f),
-                                                0.72f to highlightColor.copy(alpha = 0.02f),
+                                                0.00f to highlightColor.copy(alpha = 0.24f),
+                                                0.40f to highlightColor.copy(alpha = 0.10f),
+                                                0.75f to highlightColor.copy(alpha = 0.025f),
                                                 1.00f to Color.Transparent,
                                             ),
                                             center = primaryCenter,
-                                            radius = maxDim * 0.58f,
+                                            radius = maxDim * 0.62f,
                                         ),
                                     )
 
@@ -105,13 +105,13 @@ fun createStoryboard(
                                     drawRect(
                                         brush = Brush.radialGradient(
                                             colorStops = arrayOf(
-                                                0.00f to companionColor.copy(alpha = 0.13f),
-                                                0.42f to companionColor.copy(alpha = 0.045f),
-                                                0.78f to Color.Transparent,
+                                                0.00f to companionColor.copy(alpha = 0.15f),
+                                                0.45f to companionColor.copy(alpha = 0.05f),
+                                                0.80f to Color.Transparent,
                                                 1.00f to Color.Transparent,
                                             ),
                                             center = secondaryCenter,
-                                            radius = maxDim * 0.48f,
+                                            radius = maxDim * 0.50f,
                                         ),
                                     )
                                 },
@@ -129,14 +129,17 @@ fun createStoryboard(
             Scene05_MeetLeanScene()
             Scene06_Sqrt2EnglishScene()
             Scene07_Sqrt2LeanScene()
+            Scene10_CurryHowardScene()
+            Scene09_3_ProofIrrelevanceScene()
             Scene08_MergesortImplScene()
             Scene09_MergesortSpecScene()
             Scene09_1_TimsortScene()
             Scene09_2_TimsortBugScene()
-            Scene09_3_ProofIrrelevanceScene()
-            Scene10_CurryHowardScene()
-            Scene11_TheoremVsProofTCBScene()
             Scene12_TheKotlinGapScene()
+            Scene11_TheoremVsProofTCBScene()
+            Scene12_1_BeyondOneTimeProofsScene()
+            Scene12_2_IterativeChangesLoopScene()
+            Scene12_3_WorkflowsIntroScene()
             Scene13_Workflow1IntroScene()
             Scene14_Workflow1ExampleScene()
             Scene15_Workflow1TcbScene()
@@ -146,15 +149,18 @@ fun createStoryboard(
             Scene19_Workflow2BenchmarksScene()
             Scene20_Workflow2TcbScene()
             Scene21_Workflow3IntroScene()
+            Scene21_1_Workflow3TheoryScene()
             Scene22_Workflow3ExampleScene()
             Scene23_Workflow3TcbScene()
             Scene24_WorkflowComparisonScene()
             Scene24_1_GotchasIntroScene()
+            Scene24_6_GotchaBugsInLeanScene()
             Scene24_2_GotchaBadSpecScene()
+            Scene24_2b_GotchaFailingClosedScene()
             Scene24_3_GotchaAxiomsScene()
             Scene24_4_GotchaMathVsMachineScene()
+            Scene24_5_GotchaLanguageSemanticsScene()
             Scene25_GettingStartedScene()
-            Scene97_QuestionScene2()
             Scene98_ConclusionScene()
             Scene99_ThankYouScene()
         }

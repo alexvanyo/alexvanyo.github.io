@@ -34,10 +34,10 @@ import theme.jetBrainsMono
 private val BAD_SPEC_LEAN = """
 -- Vacuous assumption: xs.length is a Nat, so xs.length < 0 is impossible!
 theorem sort_fixes_everything (xs : List Nat) (h : xs.length < 0) :
-    sort xs = [42] := by omega
+    sort xs = [42] := Impl
 
 -- Weak spec: fun _ => [] also satisfies Sorted!
-theorem sort_sorted (xs : List Nat) : Sorted (sort xs)
+theorem sort_sorted (xs : List Nat) : Sorted (sort xs) := Impl
 """.trimIndent()
 
 @OptIn(ExperimentalTransitionApi::class)
@@ -56,8 +56,8 @@ fun StoryboardBuilder.Scene24_2_GotchaBadSpecScene() {
 
         SceneCaption {
             Text(
-                "Gotcha #1: Cheating with bad theorems or vacuous assumptions. " +
-                    "Lean's kernel faithfully checks whatever theorem you wrote — even if a subtle precondition " +
+                "Gotcha #2: Cheating with bad theorems or vacuous assumptions. " +
+                    "Lean's kernel faithfully checks whatever theorem you wrote, even if a subtle precondition " +
                     "contradicts itself (ex falso quodlibet) or the postcondition omits a crucial invariant. " +
                     "LLMs are especially prone to weakening specs or adding convenient hypotheses when stuck."
             )
@@ -67,7 +67,7 @@ fun StoryboardBuilder.Scene24_2_GotchaBadSpecScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("Gotcha 1: Bad theorems & vacuous assumptions"),
+                llmGenerated("Gotcha 2: Bad theorems & vacuous assumptions"),
                 style = MaterialTheme.typography.h4,
             )
             Spacer(Modifier.height(18.dp))
@@ -98,7 +98,7 @@ fun StoryboardBuilder.Scene24_2_GotchaBadSpecScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Contradictory or impossible assumptions let you prove anything"),
+                        llmGenerated("Contradictory or impossible assumptions let you prove anything (False \u2192 P is always true)"),
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -116,7 +116,7 @@ fun StoryboardBuilder.Scene24_2_GotchaBadSpecScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("LLMs will eagerly exploit spec loopholes \u2014 always review theorem statements and hypotheses"),
+                        llmGenerated("LLMs will eagerly exploit spec loopholes; always review theorem statements and hypotheses"),
                         style = MaterialTheme.typography.h5,
                         color = highlight,
                     )

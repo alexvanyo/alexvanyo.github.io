@@ -67,11 +67,11 @@ fun StoryboardBuilder.Scene97_QuestionScene2() {
                         Text(
                             llmGenerated(
                                 buildAnnotatedString {
-                                    append("A clear specification you trust, a machine-checked proof over a TCB you ")
+                                    append("A clear specification you trust, a machine-checked proof over a Trusted Computing Base you ")
                                     withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
                                         append("understand")
                                     }
-                                    append(" \u2014 and tests & benchmarks for everything outside it")
+                                    append(", and tests & benchmarks for everything outside it")
                                 }
                             ),
                             style = MaterialTheme.typography.h4,
