@@ -1,32 +1,38 @@
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Text
 import androidx.compose.ui.unit.dp
 import components.BulletText
 import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
+import dev.bnorm.storyboard.easel.assist.SceneCaption
 import templates.HeaderBodySceneTemplate
 
 fun StoryboardBuilder.Scene25_GettingStartedScene() {
     HeaderBodySceneTemplate(
         header = llmGenerated("Starting your own foray"),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            BulletText(
-                llmGenerated("Play The Natural Number Game to get a feel for tactics"),
-                style = MaterialTheme.typography.h5,
+        SceneCaption {
+            Text(
+                "My hope is that this allows you to think about verification of code differently than you did before. " +
+                    "You don't need to verify your whole app or UI glue; start small on pure, high-leverage logic where " +
+                    "invariants really matter."
             )
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
             BulletText(
-                llmGenerated("Install Lean 4 + the VS Code Infoview (instant feedback on every proof step)"),
-                style = MaterialTheme.typography.h5,
-            )
-            BulletText(
-                llmGenerated("Use LLMs to draft proofs \u2014 let Lean's kernel be the uncompromising reviewer"),
+                "Try verifying pure algorithms, data structures, parsers, or state machines",
                 style = MaterialTheme.typography.h5,
                 color = LocalHighlightColor.current.invoke(),
             )
             BulletText(
-                llmGenerated("Start small: pure algorithms, bit-twiddling, parsers, or tricky state machines"),
+                llmGenerated("Focus on high-leverage invariants; keep UI & I/O glue covered by regular tests"),
+                style = MaterialTheme.typography.h5,
+            )
+            BulletText(
+                llmGenerated("Let LLMs draft and iterate on proofs while you own the specification"),
                 style = MaterialTheme.typography.h5,
             )
         }

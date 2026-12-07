@@ -9,24 +9,24 @@ import templates.HeaderBodySceneTemplate
 
 fun StoryboardBuilder.Scene15_Workflow1TcbScene() {
     HeaderBodySceneTemplate(
-        header = llmGenerated("Workflow 1: What's in the TCB?"),
+        header = llmGenerated("Workflow 1: Trusted Computing Base"),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             BulletText(
-                llmGenerated("TCB: Lean kernel + spec + the translation from Lean to Kotlin"),
+                llmGenerated("Trusted Computing Base: Lean kernel + spec + the translation from Lean to Kotlin"),
                 style = MaterialTheme.typography.h5,
                 color = LocalHighlightColor.current.invoke(),
             )
             BulletText(
-                llmGenerated("Works today \u2014 no custom compiler or runtime changes required"),
+                llmGenerated("Works today with no custom compiler or runtime changes required"),
                 style = MaterialTheme.typography.h5,
             )
             BulletText(
-                llmGenerated("Produces 100% idiomatic Kotlin & Android code"),
+                "Doesn't change how production code is written and shipped",
                 style = MaterialTheme.typography.h5,
             )
             BulletText(
-                llmGenerated("Trade-off: Kotlin can still subtly diverge or drift from the Lean model"),
+                "Trade-off: Kotlin can diverge from Lean model",
                 style = MaterialTheme.typography.h5,
             )
         }

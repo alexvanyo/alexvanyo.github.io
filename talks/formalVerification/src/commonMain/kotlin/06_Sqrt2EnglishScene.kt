@@ -73,7 +73,7 @@ fun StoryboardBuilder.Scene06_Sqrt2EnglishScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletLatexText(
-                        text = $$"""So $q$ is also even — both $p$ and $q$ are divisible by $2$""",
+                        text = $$"""So $q$ is also even: both $p$ and $q$ are divisible by $2$""",
                         style = MaterialTheme.typography.h5,
                     )
                 }

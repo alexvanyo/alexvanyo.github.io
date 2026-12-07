@@ -9,11 +9,11 @@ import templates.HeaderBodySceneTemplate
 
 fun StoryboardBuilder.Scene20_Workflow2TcbScene() {
     HeaderBodySceneTemplate(
-        header = llmGenerated("Workflow 2: What's in the TCB?"),
+        header = llmGenerated("Workflow 2: Trusted Computing Base"),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             BulletText(
-                llmGenerated("TCB: Lean kernel + spec + Lean-to-Kotlin backend (+ kotlinc + JVM/ART)"),
+                llmGenerated("Trusted Computing Base: Lean kernel + spec + Lean-to-Kotlin backend (+ kotlinc + JVM/ART)"),
                 style = MaterialTheme.typography.h5,
                 color = LocalHighlightColor.current.invoke(),
             )

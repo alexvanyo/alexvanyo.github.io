@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import components.BulletText
 import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
+import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
 import dev.bnorm.storyboard.layout.template.SceneExit
 import dev.bnorm.storyboard.toValue
@@ -34,6 +35,14 @@ fun StoryboardBuilder.Scene18_Workflow2PerfLoopScene() {
         exitTransition = SceneExit(Alignment.CenterEnd),
     ) {
         val state = transition.createChildTransition { it.toValue() }
+
+        SceneCaption {
+            Text(
+                "Clarify the workflow: we iterated on tricky bit-twiddling in Lean with the custom Kotlin backend until " +
+                    "both the benchmarks and the complete Lean proofs passed, then applied those exact proven algorithmic " +
+                    "optimizations in idiomatic AndroidX Kotlin (`aosp/4335656` and `aosp/4358867`)."
+            )
+        }
 
         Column(
             modifier = Modifier.padding(32.dp).fillMaxSize(),
@@ -55,7 +64,7 @@ fun StoryboardBuilder.Scene18_Workflow2PerfLoopScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Single-pass insertion probing \u2014 eliminates redundant second probe pass"),
+                        llmGenerated("Single-pass insertion probing: eliminates redundant second probe pass"),
                         style = MaterialTheme.typography.h5,
                     )
                 }

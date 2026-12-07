@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import components.BulletText
 import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
+import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
 import dev.bnorm.storyboard.layout.template.SceneExit
 import dev.bnorm.storyboard.toValue
@@ -34,17 +35,26 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
     ) {
         val state = transition.createChildTransition { it.toValue() }
 
+        SceneCaption {
+            Text(
+                "Now that the previous slide introduced the Trusted Computing Base, break down exactly what is inside it " +
+                    "(and what isn't): the theorem statement, Lean's own Trusted Computing Base (small kernel + standard axioms, " +
+                    "0 `sorry` (Lean's `TODO()` for skipped proofs), and whatever bridges Lean to Kotlin. " +
+                    "Crucially, the proof body itself is NOT in the Trusted Computing Base."
+            )
+        }
+
         Column(
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("Theorem vs. Proof & the Trusted Computing Base"),
+                llmGenerated("What's in the Trusted Computing Base?"),
                 style = MaterialTheme.typography.h3,
             )
             Spacer(Modifier.height(32.dp))
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 BulletText(
-                    llmGenerated("You must review and trust the theorem statement (the spec)"),
+                    llmGenerated("The theorem statement (the spec you review and trust)"),
                     style = MaterialTheme.typography.h5,
                 )
                 state.AnimatedVisibility(
@@ -54,11 +64,15 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
                     BulletText(
                         llmGenerated(
                             buildAnnotatedString {
-                                append("You trust the Trusted Computing Base (TCB): Lean's small kernel + standard axioms (0 ")
+                                append("The Lean Trusted Computing Base: Lean's small kernel + standard axioms (0 ")
                                 withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
                                     append("sorry")
                                 }
-                                append(")")
+                                append(", Lean's ")
+                                withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
+                                    append("TODO()")
+                                }
+                                append(" for skipped proofs)")
                             }
                         ),
                         style = MaterialTheme.typography.h5,
@@ -69,17 +83,8 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated(
-                            buildAnnotatedString {
-                                append("You do ")
-                                withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
-                                    append("not")
-                                }
-                                append(" have to trust \u2014 or even read \u2014 the proof body")
-                            }
-                        ),
+                        llmGenerated("The connection between Lean and Kotlin"),
                         style = MaterialTheme.typography.h5,
-                        color = LocalHighlightColor.current.invoke(),
                     )
                 }
                 state.AnimatedVisibility(
@@ -87,8 +92,16 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("The proof itself can be a black box \u2014 ideal for LLMs"),
+                        llmGenerated(
+                            buildAnnotatedString {
+                                withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
+                                    append("Not")
+                                }
+                                append(" the proof body: you do not have to trust (or even read) it")
+                            }
+                        ),
                         style = MaterialTheme.typography.h5,
+                        color = LocalHighlightColor.current.invoke(),
                     )
                 }
             }

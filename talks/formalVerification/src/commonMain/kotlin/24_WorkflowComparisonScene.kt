@@ -30,8 +30,8 @@ private data class WorkflowSummary(
 
 private val WORKFLOW_SUMMARIES = listOf(
     WorkflowSummary(
-        title = "1. Lean Spec \u2192 LLM",
-        direction = "Model \u2192 LLM \u2192 Kotlin",
+        title = "1. Lean Spec \u2192 Kotlin",
+        direction = "Model \u2192 Spec / Context \u2192 Kotlin",
         tcb = "Lean kernel + spec + translation gap",
         readiness = "Pragmatic today",
         bestFor = "Idiomatic Kotlin / Android apps with zero runtime coupling",
@@ -48,7 +48,7 @@ private val WORKFLOW_SUMMARIES = listOf(
         direction = "Kotlin \u2192 .class \u2192 Lean JVM",
         tcb = "Lean kernel + spec + JVM model",
         readiness = "Early / research",
-        bestFor = "True black-box verification (kotlinc out of TCB)",
+        bestFor = "True black-box verification (kotlinc out of the Trusted Computing Base)",
     ),
 )
 
@@ -83,7 +83,7 @@ fun StoryboardBuilder.Scene24_WorkflowComparisonScene() {
                             style = MaterialTheme.typography.body2,
                         )
                         Text(
-                            text = llmGenerated("TCB: ${workflow.tcb}"),
+                            text = llmGenerated("Trusted Computing Base: ${workflow.tcb}"),
                             style = MaterialTheme.typography.body2,
                         )
                         Text(

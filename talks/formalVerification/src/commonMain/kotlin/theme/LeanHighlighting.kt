@@ -1,9 +1,20 @@
 package theme
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import dev.bnorm.storyboard.text.highlight.CodeStyle
+
+val PROOF_IMPL_STYLE = SpanStyle(
+    color = Color(0xFFE8EAED),
+    background = Color(0x33FFFFFF),
+    fontStyle = FontStyle.Italic,
+    fontWeight = FontWeight.Medium,
+)
 
 private val LEAN_KEYWORDS = setOf(
     "theorem", "lemma", "def", "abbrev", "structure", "inductive", "class", "instance",
@@ -110,6 +121,7 @@ fun String.highlightLean(codeStyle: CodeStyle): AnnotatedString {
                         expectDeclName = false
                         codeStyle.functionDeclaration
                     }
+                    word == "Impl" -> PROOF_IMPL_STYLE
                     word in LEAN_KEYWORDS -> {
                         if (word == "theorem" || word == "lemma" || word == "def" || word == "abbrev") {
                             expectDeclName = true
@@ -120,7 +132,9 @@ fun String.highlightLean(codeStyle: CodeStyle): AnnotatedString {
                     word in LEAN_TYPES -> codeStyle.typeParameters
                     else -> codeStyle.simple
                 }
-                withStyle(style) { append(word) }
+                withStyle(style) {
+                    append(word)
+                }
                 i = end
                 continue
             }

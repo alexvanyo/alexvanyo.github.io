@@ -1,10 +1,10 @@
-import components.llmGenerated
+import androidx.compose.ui.text.AnnotatedString
 import dev.bnorm.storyboard.StoryboardBuilder
 import templates.TitleSceneTemplate
 
 fun StoryboardBuilder.Scene24_1_GotchasIntroScene() {
     TitleSceneTemplate(
-        title = llmGenerated("Gotchas & pitfalls"),
-        subtitle = llmGenerated("How formal verification can still fool you"),
+        title = AnnotatedString("Gotchas & tricks"),
+        subtitle = AnnotatedString("How to not be fooled by formal verification"),
     )
 }

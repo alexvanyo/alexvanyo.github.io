@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import components.BulletText
 import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
+import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
 import dev.bnorm.storyboard.layout.template.SceneExit
 import theme.jetBrainsMono
@@ -26,6 +27,15 @@ fun StoryboardBuilder.Scene17_Workflow2ScatterMapScene() {
         enterTransition = SceneEnter(Alignment.CenterEnd),
         exitTransition = SceneExit(Alignment.CenterEnd),
     ) {
+        SceneCaption {
+            Text(
+                "Explain for newcomers: Lean does not ship a Kotlin backend out of the box. In `aosp/4359667`, an experimental " +
+                    "Lean-to-Kotlin compiler backend lowered pure Lean primitives and in-place typed arrays directly into Kotlin for " +
+                    "benchmarking and iteration, and the proven algorithmic wins were then landed in AndroidX ScatterMap/ScatterSet " +
+                    "(`aosp/4335656`, `aosp/4358867`)."
+            )
+        }
+
         Column(
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
@@ -47,19 +57,7 @@ fun StoryboardBuilder.Scene17_Workflow2ScatterMapScene() {
                     style = MaterialTheme.typography.h5,
                 )
                 BulletText(
-                    llmGenerated(
-                        buildAnnotatedString {
-                            append("Lean Kotlin backend: ")
-                            withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
-                                append("@[extern \"kotlin_expr:...\"]")
-                            }
-                            append(", ")
-                            withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
-                                append("@[extern \"kotlin_inplace:...\"]")
-                            }
-                            append(", typed arrays")
-                        }
-                    ),
+                    llmGenerated("Custom Lean-to-Kotlin compiler backend mapping primitives & in-place typed arrays"),
                     style = MaterialTheme.typography.h5,
                 )
                 BulletText(
@@ -67,7 +65,7 @@ fun StoryboardBuilder.Scene17_Workflow2ScatterMapScene() {
                         buildAnnotatedString {
                             append("5-layer Lean architecture: ")
                             withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
-                                append("Prim \u2192 Impl \u2192 Defs \u2192 Proofs \u2192 Theorems")
+                                append("Primitives \u2192 Code \u2192 Definitions \u2192 Proofs \u2192 Theorems")
                             }
                         }
                     ),

@@ -23,8 +23,8 @@ import components.LayoutCoordinatesHolder
 import components.LineCanvas
 import components.LineEnd
 import components.layoutCoordinates
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
+import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
 import dev.bnorm.storyboard.layout.template.SceneExit
 
@@ -37,6 +37,14 @@ fun StoryboardBuilder.Scene12_TheKotlinGapScene() {
         val kotlinBox = remember { LayoutCoordinatesHolder() }
         val highlight = LocalHighlightColor.current.invoke()
 
+        SceneCaption {
+            Text(
+                "Answer the natural audience question right here: why can't we just verify Kotlin directly or ship Lean in an Android app? " +
+                    "Lean is a pure functional language that compiles to C, whereas production Kotlin/Android relies on mutable state, " +
+                    "exceptions, concurrency, and the JVM/DEX/ART toolchain. Next we'll look at three concrete ways to bridge this gap."
+            )
+        }
+
         Box(Modifier.fillMaxSize().padding(32.dp)) {
             Column(
                 modifier = Modifier.fillMaxSize(),
@@ -44,7 +52,7 @@ fun StoryboardBuilder.Scene12_TheKotlinGapScene() {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    llmGenerated("Great \u2014 how do we use this for Kotlin & Android?"),
+                    "Using Lean with Kotlin and Android",
                     style = MaterialTheme.typography.h3,
                     textAlign = TextAlign.Center,
                 )
@@ -62,7 +70,7 @@ fun StoryboardBuilder.Scene12_TheKotlinGapScene() {
                             border = BorderStroke(2.dp, highlight),
                         ) {
                             Text(
-                                llmGenerated("Verified Lean 4"),
+                                "Verified Lean 4",
                                 style = MaterialTheme.typography.h5,
                                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp),
                             )
@@ -72,7 +80,7 @@ fun StoryboardBuilder.Scene12_TheKotlinGapScene() {
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(
-                                llmGenerated("???"),
+                                "???",
                                 style = MaterialTheme.typography.h5,
                                 fontStyle = FontStyle.Italic,
                                 color = highlight,
@@ -86,7 +94,7 @@ fun StoryboardBuilder.Scene12_TheKotlinGapScene() {
                             border = BorderStroke(2.dp, highlight),
                         ) {
                             Text(
-                                llmGenerated("Production Kotlin / Android"),
+                                "Production Kotlin / Android",
                                 style = MaterialTheme.typography.h5,
                                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp),
                             )
@@ -115,7 +123,7 @@ fun StoryboardBuilder.Scene12_TheKotlinGapScene() {
 
                 Spacer(Modifier.height(48.dp))
                 Text(
-                    llmGenerated("Whatever bridges this gap becomes part of your Trusted Computing Base"),
+                    "Whatever bridges this gap becomes part of your Trusted Computing Base",
                     style = MaterialTheme.typography.h5,
                     textAlign = TextAlign.Center,
                 )
