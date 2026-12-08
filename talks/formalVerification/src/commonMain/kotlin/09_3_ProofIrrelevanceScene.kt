@@ -90,7 +90,7 @@ fun StoryboardBuilder.Scene09_3_ProofIrrelevanceScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                "Proof irrelevance",
+                "Proof Irrelevance",
                 style = MaterialTheme.typography.h3,
             )
             Spacer(Modifier.height(20.dp))
@@ -179,6 +179,7 @@ fun StoryboardBuilder.Scene09_3_ProofIrrelevanceScene() {
                             withStyle(androidx.compose.ui.text.SpanStyle(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)) {
                                 append("at all")
                             }
+                            append(" (with proper guardrails)")
                         },
                         style = MaterialTheme.typography.h5,
                         color = highlight,

@@ -1,17 +1,11 @@
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.ExperimentalTransitionApi
 import androidx.compose.animation.core.createChildTransition
 import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.MaterialTheme
@@ -55,48 +49,40 @@ fun StoryboardBuilder.Scene05_MeetLeanScene() {
         Column(
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
-            state.AnimatedContent(
-                transitionSpec = {
-                    fadeIn() togetherWith fadeOut()
-                }
-            ) {
-                if (it < 3) {
-                    Text(
-                        text = "",
-                        style = MaterialTheme.typography.h3,
-                    )
-                } else {
-                    Text(
-                        text = buildAnnotatedString {
-                            append("Lean 4 (")
-                            withLink(
-                                LinkAnnotation.Url(
-                                    url = "https://lean-lang.org",
-                                    styles = TextLinkStyles(
-                                        style = SpanStyle(
-                                            color = highlight,
-                                            textDecoration = TextDecoration.Underline,
-                                        ),
-                                    ),
+            Text(
+                text = buildAnnotatedString {
+                    append("Lean 4 (")
+                    withLink(
+                        LinkAnnotation.Url(
+                            url = "https://lean-lang.org",
+                            styles = TextLinkStyles(
+                                style = SpanStyle(
+                                    color = highlight,
+                                    textDecoration = TextDecoration.Underline,
                                 ),
-                            ) {
-                                append("lean-lang.org")
-                            }
-                            append(")")
-                        },
-                        style = MaterialTheme.typography.h3,
-                    )
-                }
-            }
+                            ),
+                        ),
+                    ) {
+                        append("lean-lang.org")
+                    }
+                    append(")")
+                },
+                style = MaterialTheme.typography.h3,
+            )
 
             Spacer(Modifier.height(32.dp))
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                BulletText(
-                    "An interactive theorem prover with a small, mechanical type-checking kernel",
-                    style = MaterialTheme.typography.h5,
-                )
                 state.AnimatedVisibility(
                     visible = { it >= 1 },
+                    enter = expandVertically(expandFrom = Alignment.Top),
+                ) {
+                    BulletText(
+                        "An interactive theorem prover with a small, mechanical type-checking kernel",
+                        style = MaterialTheme.typography.h5,
+                    )
+                }
+                state.AnimatedVisibility(
+                    visible = { it >= 2 },
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
@@ -105,7 +91,7 @@ fun StoryboardBuilder.Scene05_MeetLeanScene() {
                     )
                 }
                 state.AnimatedVisibility(
-                    visible = { it >= 2 },
+                    visible = { it >= 3 },
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(

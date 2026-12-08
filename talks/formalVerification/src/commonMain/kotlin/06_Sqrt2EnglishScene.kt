@@ -22,7 +22,7 @@ import dev.bnorm.storyboard.toValue
 @OptIn(ExperimentalTransitionApi::class)
 fun StoryboardBuilder.Scene06_Sqrt2EnglishScene() {
     scene(
-        frameCount = 6,
+        frameCount = 8,
         enterTransition = SceneEnter(Alignment.CenterEnd),
         exitTransition = SceneExit(Alignment.CenterEnd),
     ) {
@@ -35,18 +35,14 @@ fun StoryboardBuilder.Scene06_Sqrt2EnglishScene() {
                 text = $$"""$\sqrt{2}$ is irrational: English""",
                 style = MaterialTheme.typography.h3,
             )
-            Spacer(Modifier.height(24.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                BulletLatexText(
-                    text = $$"""Suppose not. That is, suppose $\sqrt{2}$ is rational, therefore $\sqrt{2} = \frac{p}{q}$ in lowest terms where $\gcd(p, q) = 1$""",
-                    style = MaterialTheme.typography.h5,
-                )
+            Spacer(Modifier.height(20.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 state.AnimatedVisibility(
                     visible = { it >= 1 },
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletLatexText(
-                        text = $$"""Multiply and square both sides: $p^2 = 2q^2$""",
+                        text = $$"""Suppose not. That is, suppose $\sqrt{2}$ is rational, therefore $\sqrt{2} = \frac{p}{q}$ where $p$ and $q$ are integers, $q \ne 0$, and they don't share any factors except $1$""",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -55,7 +51,7 @@ fun StoryboardBuilder.Scene06_Sqrt2EnglishScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletLatexText(
-                        text = $$"""So $p^2$ is even, which means $p$ is even: $p = 2k$""",
+                        text = $$"""Multiply and square both sides: $2q^2 = p^2$""",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -64,7 +60,7 @@ fun StoryboardBuilder.Scene06_Sqrt2EnglishScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletLatexText(
-                        text = $$"""Substitute back: $4k^2 = 2q^2 \implies q^2 = 2k^2$""",
+                        text = $$"""So $p^2$ is even, which means $p$ is even: $p = 2k$""",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -73,7 +69,7 @@ fun StoryboardBuilder.Scene06_Sqrt2EnglishScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletLatexText(
-                        text = $$"""So $q$ is also even: both $p$ and $q$ are divisible by $2$""",
+                        text = $$"""Substitute back: $2q^2 = 4k^2 \implies q^2 = 2k^2$""",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -82,7 +78,25 @@ fun StoryboardBuilder.Scene06_Sqrt2EnglishScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletLatexText(
-                        text = $$"""Contradiction with $\gcd(p, q) = 1$, therefore $\sqrt{2}$ is irrational""",
+                        text = $$"""So $q^2$ is even, which means $q$ is even""",
+                        style = MaterialTheme.typography.h5,
+                    )
+                }
+                state.AnimatedVisibility(
+                    visible = { it >= 6 },
+                    enter = expandVertically(expandFrom = Alignment.Top),
+                ) {
+                    BulletLatexText(
+                        text = $$"""Therefore, $p$ and $q$ are both divisible by $2$""",
+                        style = MaterialTheme.typography.h5,
+                    )
+                }
+                state.AnimatedVisibility(
+                    visible = { it >= 7 },
+                    enter = expandVertically(expandFrom = Alignment.Top),
+                ) {
+                    BulletLatexText(
+                        text = $$"""Contradiction since $p$ and $q$ don't share any factors except $1$, therefore $\sqrt{2}$ is irrational""",
                         style = MaterialTheme.typography.h5,
                         color = LocalHighlightColor.current.invoke(),
                     )

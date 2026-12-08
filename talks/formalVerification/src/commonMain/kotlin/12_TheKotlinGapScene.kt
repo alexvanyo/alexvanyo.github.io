@@ -1,3 +1,8 @@
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.ExperimentalTransitionApi
+import androidx.compose.animation.core.createChildTransition
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,12 +32,16 @@ import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
 import dev.bnorm.storyboard.layout.template.SceneExit
+import dev.bnorm.storyboard.toValue
 
+@OptIn(ExperimentalTransitionApi::class)
 fun StoryboardBuilder.Scene12_TheKotlinGapScene() {
     scene(
+        frameCount = 2,
         enterTransition = SceneEnter(Alignment.CenterEnd),
         exitTransition = SceneExit(Alignment.CenterEnd),
     ) {
+        val state = transition.createChildTransition { it.toValue() }
         val leanBox = remember { LayoutCoordinatesHolder() }
         val kotlinBox = remember { LayoutCoordinatesHolder() }
         val highlight = LocalHighlightColor.current.invoke()
@@ -121,12 +130,27 @@ fun StoryboardBuilder.Scene12_TheKotlinGapScene() {
                     )
                 }
 
-                Spacer(Modifier.height(48.dp))
+                Spacer(Modifier.height(44.dp))
                 Text(
                     "Whatever bridges this gap becomes part of your Trusted Computing Base",
                     style = MaterialTheme.typography.h5,
                     textAlign = TextAlign.Center,
                 )
+                state.AnimatedVisibility(
+                    visible = { it >= 1 },
+                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Spacer(Modifier.height(16.dp))
+                        Text(
+                            "Trusted Computing Base: the code, tools, and assumptions you must trust without proof for your guarantees to hold",
+                            style = MaterialTheme.typography.h6,
+                            color = highlight,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(horizontal = 32.dp),
+                        )
+                    }
+                }
             }
         }
     }

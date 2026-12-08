@@ -35,7 +35,6 @@ import components.LayoutCoordinatesHolder
 import components.LineCanvas
 import components.LineEnd
 import components.layoutCoordinates
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -73,7 +72,7 @@ fun StoryboardBuilder.Scene12_2_IterativeChangesLoopScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("Making provably correct changes"),
+                "Making provably correct changes",
                 style = MaterialTheme.typography.h3,
             )
             Spacer(Modifier.height(24.dp))
@@ -116,7 +115,7 @@ fun StoryboardBuilder.Scene12_2_IterativeChangesLoopScene() {
                                 verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
                             ) {
                                 Text(
-                                    text = llmGenerated(content.first),
+                                    text = content.first,
                                     style = MaterialTheme.typography.subtitle1,
                                     fontWeight = FontWeight.Bold,
                                     color = if (isHighlighted) highlight else MaterialTheme.colors.onSurface,
@@ -177,7 +176,7 @@ fun StoryboardBuilder.Scene12_2_IterativeChangesLoopScene() {
                     enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Fearless optimization & refactoring: prove a fast, tricky rewrite matches a simple reference"),
+                        "Optimization & refactoring: prove a faster or cleaner rewrite behaves identically to a simple reference",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -186,9 +185,8 @@ fun StoryboardBuilder.Scene12_2_IterativeChangesLoopScene() {
                     enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Safe agentic iteration: let agents attempt bold changes; only verified changes pass"),
+                        "Safe agentic iteration: let agents try candidate rewrites; only changes whose proofs compile are accepted",
                         style = MaterialTheme.typography.h5,
-                        color = highlight,
                     )
                 }
                 state.AnimatedVisibility(
@@ -196,7 +194,7 @@ fun StoryboardBuilder.Scene12_2_IterativeChangesLoopScene() {
                     enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Low review burden: reviewers check the spec and Trusted Computing Base, not the proof body"),
+                        "Smaller review surface: reviewers check the spec and Trusted Computing Base, not the proof body",
                         style = MaterialTheme.typography.h5,
                     )
                 }
