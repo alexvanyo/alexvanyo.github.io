@@ -1,12 +1,12 @@
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.ExperimentalTransitionApi
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.createChildTransition
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,22 +15,27 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import components.LatexText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -42,17 +47,17 @@ import theme.jetBrainsMono
 
 private data class LeanProofStep(
     val code: String,
-    val annotation: String,
+    val comment: String,
 )
 
 private val SQRT2_STEPS = listOf(
     LeanProofStep(
         code = "import Mathlib",
-        annotation = "Import Lean's community math library (Real.sqrt, Irrational, Rat, …)",
+        comment = "-- Mathlib: Real.sqrt, Irrational, Rat, …",
     ),
     LeanProofStep(
         code = "theorem sqrt_two_irrational : Irrational (Real.sqrt 2) := by",
-        annotation = "Statement (the spec): √2 is irrational; `:= by` starts a tactic script (commands that build a kernel-checked proof)",
+        comment = "-- Spec: √2 is irrational; start tactic proof",
     ),
     LeanProofStep(
         code = """
@@ -60,7 +65,11 @@ private val SQRT2_STEPS = listOf(
             |  set p := r.num.natAbs
             |  set q := r.den
         """.trimMargin(),
-        annotation = "English: \"Suppose √2 = p/q\". Assume rational r with (r : ℝ) = √2",
+        comment = """
+            |-- English: "Suppose √2 = p/q"
+            |-- Assume rational r with (r : ℝ) = √2
+            |-- Set p = |r.num| and q = r.den
+        """.trimMargin(),
     ),
     LeanProofStep(
         code = """
@@ -70,21 +79,33 @@ private val SQRT2_STEPS = listOf(
             |    have hZ : r.num ^ 2 = 2 * (q : ℤ) ^ 2 := by exact_mod_cast h
             |    zify; simpa [p] using hZ
         """.trimMargin(),
-        annotation = "English: \"Multiply & square both sides: p² = 2q²\". Square hr, clear denom, cast to ℕ",
+        comment = """
+            |-- English: "Multiply & square: p² = 2q²"
+            |-- Square hr to get r² = 2
+            |-- Clear denominator q
+            |-- Lift equality to ℤ
+            |-- Cast back to ℕ using p = |r.num|
+        """.trimMargin(),
     ),
     LeanProofStep(
         code = """
             |  have hp : 2 ∣ p := Nat.prime_two.dvd_of_dvd_pow ⟨q ^ 2, hsq⟩
             |  have ⟨k, hk⟩ := hp
         """.trimMargin(),
-        annotation = "English: \"So p² is even → p = 2k\". Prime 2 ∣ p² implies 2 ∣ p; unpack k",
+        comment = """
+            |-- English: "So p² is even → p = 2k"
+            |-- Prime 2 ∣ p² implies 2 ∣ p; unpack k
+        """.trimMargin(),
     ),
     LeanProofStep(
         code = """
             |  have hq_sq : q ^ 2 = 2 * k ^ 2 := by grind
             |  have hq : 2 ∣ q := Nat.prime_two.dvd_of_dvd_pow ⟨k ^ 2, hq_sq⟩
         """.trimMargin(),
-        annotation = "English: \"Substitute back: q² = 2k², so q is even\". `grind` automates the algebra (still kernel-checked)",
+        comment = """
+            |-- English: "Substitute: q² = 2k², so 2 ∣ q"
+            |-- grind automates algebra (kernel-checked)
+        """.trimMargin(),
     ),
     LeanProofStep(
         code = """
@@ -92,7 +113,11 @@ private val SQRT2_STEPS = listOf(
             |  have hcoprime : Nat.gcd p q = 1 := r.reduced
             |  omega
         """.trimMargin(),
-        annotation = "English: \"Contradiction with gcd(p, q) = 1\". 2 ∣ gcd and gcd = 1; `omega` closes it",
+        comment = """
+            |-- English: "Contradiction with gcd(p, q) = 1"
+            |-- Both 2 ∣ gcd and gcd = 1
+            |-- omega closes the contradiction
+        """.trimMargin(),
     ),
 )
 
@@ -107,14 +132,42 @@ fun StoryboardBuilder.Scene07_Sqrt2LeanScene() {
         val codeStyle = LocalCodeStyle.current
         val highlight = LocalHighlightColor.current.invoke()
         val monoFont = jetBrainsMono
+        val density = LocalDensity.current
 
-        val highlightedSteps = remember(codeStyle) {
+        val highlightedCode = remember(codeStyle) {
             SQRT2_STEPS.map { it.code.highlightLean(codeStyle) }
+        }
+        val highlightedComments = remember(codeStyle) {
+            SQRT2_STEPS.map { it.comment.highlightLean(codeStyle) }
         }
         val codeTextStyle = TextStyle(
             fontFamily = monoFont,
-            fontSize = 11.5.sp,
-            lineHeight = 18.sp,
+            fontSize = 11.sp,
+            lineHeight = 21.sp,
+            lineHeightStyle = LineHeightStyle(
+                alignment = LineHeightStyle.Alignment.Center,
+                trim = LineHeightStyle.Trim.None,
+            ),
+        )
+
+        // Track each step's exact vertical bounds inside the code Column so the highlight ring glides smoothly.
+        val stepBoundsPx = remember { mutableStateMapOf<Int, Pair<Float, Float>>() }
+        val activeIndex = state.currentState.coerceIn(0, SQRT2_STEPS.lastIndex)
+        val activeBounds = stepBoundsPx[activeIndex]
+
+        val ringTop by animateDpAsState(
+            targetValue = with(density) { (activeBounds?.first ?: 0f).toDp() },
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioNoBouncy,
+                stiffness = Spring.StiffnessMediumLow,
+            ),
+        )
+        val ringHeight by animateDpAsState(
+            targetValue = with(density) { (activeBounds?.second ?: 0f).toDp() },
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioNoBouncy,
+                stiffness = Spring.StiffnessMediumLow,
+            ),
         )
 
         SceneCaption {
@@ -137,82 +190,62 @@ fun StoryboardBuilder.Scene07_Sqrt2LeanScene() {
             )
             Spacer(Modifier.height(14.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(18.dp),
-                verticalAlignment = Alignment.Top,
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(8.dp),
+                backgroundColor = Color.White.copy(alpha = 0.03f),
+                border = BorderStroke(1.dp, Color.Gray.copy(alpha = 0.35f)),
+                elevation = 0.dp,
             ) {
-                // Left: unified Lean code block with strictly uniform line pitch
-                Card(
-                    modifier = Modifier.weight(1.38f),
-                    shape = RoundedCornerShape(8.dp),
-                    backgroundColor = Color.White.copy(alpha = 0.03f),
-                    border = BorderStroke(1.dp, Color.Gray.copy(alpha = 0.35f)),
-                    elevation = 0.dp,
+                Box(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 14.dp),
                 ) {
+                    // Gliding highlight ring overlay (never alters line spacing)
+                    if (activeBounds != null) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .offset(y = ringTop)
+                                .height(ringHeight)
+                                .background(highlight.copy(alpha = 0.08f), RoundedCornerShape(6.dp))
+                                .border(1.5.dp, highlight, RoundedCornerShape(6.dp)),
+                        )
+                    }
+
+                    // Unified Lean code + aligned Lean `--` comments with strictly uniform line pitch
                     Column(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
                         SQRT2_STEPS.forEachIndexed { index, _ ->
-                            val isActive = state.currentState == index
                             val isRevealed = state.currentState >= index
                             val stepAlpha by animateFloatAsState(if (isRevealed) 1f else 0f)
-                            val activeBg by animateColorAsState(
-                                if (isActive) highlight.copy(alpha = 0.13f) else Color.Transparent
-                            )
 
-                            Box(
+                            Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .onGloballyPositioned { coords ->
+                                        stepBoundsPx[index] = coords.positionInParent().y to coords.size.height.toFloat()
+                                    }
                                     .alpha(stepAlpha)
-                                    .background(activeBg)
-                                    .padding(horizontal = 14.dp),
+                                    .padding(horizontal = 10.dp),
+                                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                                verticalAlignment = Alignment.Top,
                             ) {
                                 Text(
-                                    text = highlightedSteps[index],
+                                    text = highlightedCode[index],
                                     style = codeTextStyle,
+                                    modifier = Modifier.weight(1.32f),
+                                )
+                                Text(
+                                    text = highlightedComments[index],
+                                    style = codeTextStyle,
+                                    modifier = Modifier.weight(1f),
                                 )
                             }
+
                             if (index == 0) {
                                 // Standard blank line between `import Mathlib` and `theorem ...`
-                                Spacer(Modifier.height(18.dp))
-                            }
-                        }
-                    }
-                }
-
-                // Right: per-step annotations fading in together with their Lean code
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    SQRT2_STEPS.forEachIndexed { index, step ->
-                        val isActive = state.currentState == index
-
-                        state.AnimatedVisibility(
-                            visible = { it >= index },
-                            enter = fadeIn(),
-                            exit = fadeOut(),
-                        ) {
-                            Card(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(6.dp),
-                                backgroundColor = if (isActive) highlight.copy(alpha = 0.11f) else Color.White.copy(alpha = 0.03f),
-                                border = BorderStroke(
-                                    width = if (isActive) 1.5.dp else 1.dp,
-                                    color = if (isActive) highlight else Color.Gray.copy(alpha = 0.3f),
-                                ),
-                                elevation = 0.dp,
-                            ) {
-                                Text(
-                                    text = llmGenerated(step.annotation),
-                                    style = TextStyle(
-                                        fontSize = 11.5.sp,
-                                        lineHeight = 15.sp,
-                                    ),
-                                    color = if (isActive) highlight else MaterialTheme.colors.onSurface.copy(alpha = 0.78f),
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                )
+                                Spacer(Modifier.height(21.dp))
                             }
                         }
                     }

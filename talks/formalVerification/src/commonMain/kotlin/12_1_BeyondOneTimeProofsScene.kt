@@ -47,7 +47,7 @@ fun StoryboardBuilder.Scene12_1_BeyondOneTimeProofsScene() {
                 "Pause before jumping into workflows to reframe what formal verification is actually for. " +
                     "People usually imagine formal verification as a one-time audit on frozen code: prove it once, then never dare touch it again. " +
                     "When LLMs can update proof bodies quickly and the proof body isn't in the Trusted Computing Base, proofs become something much better: " +
-                    "a living safety net that unlocks fearless, iterative changes to real codebases."
+                    "a living safety net for making iterative changes to real codebases."
             )
         }
 

@@ -37,10 +37,17 @@ fun StoryboardBuilder.Scene09_MergesortSpecScene() {
         val state = transition.createChildTransition { it.toValue() }
         val codeStyle = LocalCodeStyle.current
         val sortedTheorem = remember(codeStyle) {
-            "theorem mergesort_sorted : Sorted (mergesort xs) := Impl".highlightLean(codeStyle)
+            """
+                |theorem mergesort_sorted (xs : List Nat) :
+                |    let ys := mergesort xs
+                |    ∀ i (h : i + 1 < ys.length), ys[i] ≤ ys[i + 1] := Impl
+            """.trimMargin().highlightLean(codeStyle)
         }
         val permTheorem = remember(codeStyle) {
-            "theorem mergesort_perm : Perm xs (mergesort xs) := Impl".highlightLean(codeStyle)
+            """
+                |theorem mergesort_permutation (xs : List Nat) :
+                |    ∀ x, (mergesort xs).count x = xs.count x := Impl
+            """.trimMargin().highlightLean(codeStyle)
         }
 
         Column(
@@ -90,7 +97,6 @@ fun StoryboardBuilder.Scene09_MergesortSpecScene() {
                             }
                         },
                         style = MaterialTheme.typography.h6,
-                        color = LocalHighlightColor.current.invoke(),
                     )
                 }
                 state.AnimatedVisibility(
