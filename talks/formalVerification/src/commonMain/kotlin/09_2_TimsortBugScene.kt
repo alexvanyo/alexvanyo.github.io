@@ -29,12 +29,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -77,7 +79,8 @@ private val COLLAPSE_SUFFIX = """
 """.trimIndent()
 
 private val LEAN_ERROR_OUTPUT = """
-error: omega could not prove the goal:
+error: timsort_permutation: cannot rule out s'.length > cap
+  (omega could not prove run-length invariant is preserved)
 a possible counterexample may satisfy the constraints
   f - g ≥ 1          -- b.length > c.length
   e - f - g ≥ 1      -- a.length > b.length + c.length
@@ -88,7 +91,7 @@ where
 """.trimIndent()
 
 private val LEAN_SUCCESS_OUTPUT = """
-✓ push_preserves_inv compiles cleanly!
+✓ timsort_sorted & timsort_permutation compile cleanly!
   0 errors, 0 sorry
 """.trimIndent()
 
@@ -128,11 +131,13 @@ fun StoryboardBuilder.Scene09_2_TimsortBugScene() {
         SceneCaption {
             Text(
                 "Walk through this as if we're debugging our own code! " +
-                    "Frame 0: When we try to prove `push_preserves_inv`, Lean 4.34's `omega` fails with this EXACT real error output: " +
-                    "even though `b > c` and `a > b + c` (the top 3 runs passed), `d ≤ a + b` can still fail on the 4th run! " +
+                    "Frame 0: When we try to prove `timsort_permutation`, we must prove the fixed-size run stack never overflows `cap` " +
+                    "(otherwise `timsort` bails out / throws `ArrayIndexOutOfBoundsException` instead of returning a permutation). " +
+                    "Proving the stack stays bounded requires the run-length invariant, and `omega` fails: even when the top 3 runs pass " +
+                    "(`b > c` and `a > b + c`), the 4th run can still violate `d ≤ a + b`! " +
                     "Frame 1: Plugging in numbers satisfying Lean's constraints gives the concrete counterexample: valid stack `[20, 25, 80, 120]`, " +
                     "push `30` → merges `25+20` → `[30, 45, 80, 120]` where top 3 pass (`80 > 45+30`) but `120 ≤ 80+45`. " +
-                    "Frame 2: Animate the fix (checking the 4th run `d.length ≤ a.length + b.length`), and Lean immediately compiles `push_preserves_inv` with 0 errors and 0 `sorry`! " +
+                    "Frame 2: Animate the fix (checking the 4th run `d.length ≤ a.length + b.length`), and both `timsort_sorted` and `timsort_permutation` compile with 0 errors and 0 `sorry`! " +
                     "Frame 3: THE REVEAL! This wasn't a toy bug we made up; this was the real 2015 OpenJDK / Android TimSort bug (JDK-8072909) found by formal verification (de Gouw et al., CAV 2015) after 6 years in production!"
             )
         }
@@ -183,7 +188,7 @@ fun StoryboardBuilder.Scene09_2_TimsortBugScene() {
                     )
                 }
 
-                // Right column: real Lean compiler output + concrete counterexample
+                // Right column: Lean compiler error + concrete counterexample
                 Column(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -212,8 +217,8 @@ fun StoryboardBuilder.Scene09_2_TimsortBugScene() {
                                     text = if (frame >= 2) LEAN_SUCCESS_OUTPUT else LEAN_ERROR_OUTPUT,
                                     style = TextStyle(
                                         fontFamily = monoFont,
-                                        fontSize = 10.sp,
-                                        lineHeight = 14.sp,
+                                        fontSize = 9.5.sp,
+                                        lineHeight = 13.5.sp,
                                     ),
                                     color = if (frame >= 2) SUCCESS_COLOR else MaterialTheme.colors.onSurface,
                                 )
@@ -238,17 +243,17 @@ fun StoryboardBuilder.Scene09_2_TimsortBugScene() {
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 Text(
-                                    llmGenerated("Concrete counterexample from Lean's constraints:"),
+                                    "Concrete counterexample from Lean's constraints:",
                                     style = MaterialTheme.typography.subtitle2,
                                     color = highlight,
                                 )
                                 BulletText(
-                                    llmGenerated("Valid stack [20, 25, 80, 120] + push 30 \u2192 [30, 45, 80, 120]"),
+                                    "Valid stack [20, 25, 80, 120] + push 30 \u2192 [30, 45, 80, 120]",
                                     style = MaterialTheme.typography.body2,
                                     bulletGap = 8.dp,
                                 )
                                 BulletText(
-                                    llmGenerated("Top 3 pass (80 > 45 + 30), so it stops, but 120 \u2264 80 + 45!"),
+                                    "Top 3 pass (80 > 45 + 30), so it stops, but 120 \u2264 80 + 45!",
                                     style = MaterialTheme.typography.body2,
                                     bulletGap = 8.dp,
                                 )
@@ -265,9 +270,21 @@ fun StoryboardBuilder.Scene09_2_TimsortBugScene() {
                 enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
             ) {
                 Text(
-                    text = llmGenerated(
-                        "This was the real 2015 OpenJDK & Android TimSort bug (JDK-8072909): 6 years in production, caught by trying to prove it correct (de Gouw et al., 2015)."
-                    ),
+                    text = buildAnnotatedString {
+                        append("This was the real 2015 OpenJDK & Android TimSort bug (")
+                        withLink(
+                            LinkAnnotation.Url("https://bugs.openjdk.org/browse/JDK-8072909")
+                        ) {
+                            append("JDK-8072909")
+                        }
+                        append("): 6 years in production, caught by trying to prove it correct (")
+                        withLink(
+                            LinkAnnotation.Url("https://doi.org/10.1007/978-3-319-21690-4_16")
+                        ) {
+                            append("de Gouw et al., 2015")
+                        }
+                        append(").")
+                    },
                     style = MaterialTheme.typography.body1,
                     color = highlight,
                 )

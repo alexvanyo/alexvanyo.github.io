@@ -13,7 +13,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,7 +31,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -42,11 +40,8 @@ import theme.LocalCodeStyle
 import theme.highlightLean
 import theme.jetBrainsMono
 
-private val RUNSORT_SPLIT_RUN = """
-def splitRun (x : Nat) : (xs : List Nat) → List Nat × { r : List Nat // r.length ≤ xs.length }
-  | [] => ([x], ⟨[], Nat.le_refl 0⟩)
-  | y :: ys => if x ≤ y then let (run, ⟨rem, h⟩) := splitRun y ys; (x :: run, ⟨rem, Nat.le_succ_of_le h⟩)
-               else ([x], ⟨y :: ys, Nat.le_refl _⟩)
+private val TIMSORT_HELPERS = """
+def splitRun (x : Nat) (xs : List Nat) : List Nat × List Nat := -- ...
 """.trimIndent()
 
 private val RUNSORT_MERGE_COLLAPSE = """
@@ -63,21 +58,24 @@ def mergeCollapse : List (List Nat) → List (List Nat)
 termination_by s => s.length
 """.trimIndent()
 
-private val RUNSORT_LOOP = """
-def runSortLoop (stack : List (List Nat)) : List Nat → List Nat
+private val TIMSORT_ENTRY = """
+def runSortLoop (cap : Nat) (stack : List (List Nat)) : List Nat → List Nat
   | [] => stack.foldl (fun acc r => merge r acc) []
-  | x :: xs => let (run, ⟨rem, _⟩) := splitRun x xs; runSortLoop (mergeCollapse (run :: stack)) rem
+  | x :: xs => let (run, rem) := splitRun x xs
+               let s' := mergeCollapse (run :: stack)
+               if s'.length > cap then [] else runSortLoop cap s' rem
+
+def timsort (xs : List Nat) : List Nat :=
+  runSortLoop (maxStack xs.length) [] xs
 """.trimIndent()
 
-private val INVARIANT_GOAL_LEAN = """
-def stackInv : List (List Nat) → Prop
-  | c :: b :: a :: rest =>
-    a.length > b.length + c.length ∧ b.length > c.length ∧ stackInv (b :: a :: rest)
-  | [c, b] => b.length > c.length
-  | _ => True
+private val TIMSORT_GOAL_LEAN = """
+theorem timsort_sorted (xs : List Nat) :
+    let ys := timsort xs
+    ∀ i (h : i + 1 < ys.length), ys[i] ≤ ys[i + 1] := by ...
 
-theorem push_preserves_inv (run : List Nat) (s : List (List Nat)) (h : stackInv s) :
-    stackInv (mergeCollapse (run :: s)) := by ...
+theorem timsort_permutation (xs : List Nat) :
+    ∀ x, (timsort xs).count x = xs.count x := by ...
 """.trimIndent()
 
 @OptIn(ExperimentalTransitionApi::class)
@@ -92,10 +90,10 @@ fun StoryboardBuilder.Scene09_1_TimsortScene() {
         val highlight = LocalHighlightColor.current.invoke()
         val monoFont = jetBrainsMono
 
-        val splitRunCode = remember(codeStyle) { RUNSORT_SPLIT_RUN.highlightLean(codeStyle) }
+        val helpersCode = remember(codeStyle) { TIMSORT_HELPERS.highlightLean(codeStyle) }
         val mergeCollapseCode = remember(codeStyle) { RUNSORT_MERGE_COLLAPSE.highlightLean(codeStyle) }
-        val loopCode = remember(codeStyle) { RUNSORT_LOOP.highlightLean(codeStyle) }
-        val goalCode = remember(codeStyle) { INVARIANT_GOAL_LEAN.highlightLean(codeStyle) }
+        val entryCode = remember(codeStyle) { TIMSORT_ENTRY.highlightLean(codeStyle) }
+        val goalCode = remember(codeStyle) { TIMSORT_GOAL_LEAN.highlightLean(codeStyle) }
 
         val zoomedIn = state.currentState >= 1
         val focusFontSize by animateFloatAsState(if (zoomedIn) 13.sp.value else 10.5.sp.value)
@@ -107,17 +105,18 @@ fun StoryboardBuilder.Scene09_1_TimsortScene() {
 
         val smallCodeStyle = TextStyle(
             fontFamily = monoFont,
-            fontSize = 9.5.sp,
-            lineHeight = 13.sp,
+            fontSize = 10.sp,
+            lineHeight = 14.sp,
         )
 
         SceneCaption {
             Text(
                 "Walk through Timsort as if we're implementing and trying to verify it ourselves (save the 2015 bug reveal for the next slide!). " +
-                    "Frame 0 shows the whole implementation: split into natural sorted runs, push each run onto a stack, " +
-                    "and collapse adjacent runs to keep the stack bounded (every run > sum of the two runs above it). " +
-                    "Note on syntax: `{ r : List Nat // r.length ≤ xs.length }` is a subtype pairing `r` with a proof it didn't grow (not a `//` comment). " +
-                    "Frame 1 zooms directly into `mergeCollapse` and states the invariant theorem we want to prove."
+                    "Frame 0 shows the whole Timsort structure anchored on `def timsort (xs : List Nat) : List Nat`: split into natural sorted runs, " +
+                    "push onto a fixed-size stack (`cap = maxStack xs.length`), and collapse adjacent runs in `mergeCollapse` so every run's length " +
+                    "stays strictly greater than the sum of the two run lengths above it (Fibonacci growth bounds the stack height). " +
+                    "Frame 1 zooms into `mergeCollapse` and states the exact same two correctness theorems we proved for Mergesort: " +
+                    "`timsort_sorted` and `timsort_permutation`."
             )
         }
 
@@ -128,7 +127,7 @@ fun StoryboardBuilder.Scene09_1_TimsortScene() {
                 "Timsort",
                 style = MaterialTheme.typography.h4,
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(10.dp))
 
             Column(
                 modifier = Modifier.fillMaxSize(),
@@ -140,28 +139,21 @@ fun StoryboardBuilder.Scene09_1_TimsortScene() {
                     exit = fadeOut() + shrinkVertically(),
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(24.dp),
-                        ) {
-                            BulletText(
-                                llmGenerated("Find natural sorted runs & push onto a stack"),
-                                style = MaterialTheme.typography.body1,
-                                bulletGap = 8.dp,
-                                modifier = Modifier.weight(1f),
-                            )
-                            BulletText(
-                                llmGenerated("Invariant: every run > sum of the two runs above it"),
-                                style = MaterialTheme.typography.body1,
-                                color = highlight,
-                                bulletGap = 8.dp,
-                                modifier = Modifier.weight(1.1f),
-                            )
-                        }
+                        BulletText(
+                            "Find natural sorted runs and push onto a fixed-size stack",
+                            style = MaterialTheme.typography.body1,
+                            bulletGap = 8.dp,
+                        )
                         Text(
-                            text = splitRunCode,
+                            text = helpersCode,
                             style = smallCodeStyle,
                             modifier = Modifier.padding(horizontal = 8.dp),
+                        )
+                        BulletText(
+                            "Invariant: every run's length > sum of the two run lengths above it",
+                            style = MaterialTheme.typography.body1,
+                            color = highlight,
+                            bulletGap = 8.dp,
                         )
                     }
                 }
@@ -189,7 +181,7 @@ fun StoryboardBuilder.Scene09_1_TimsortScene() {
                     exit = fadeOut() + shrinkVertically(),
                 ) {
                     Text(
-                        text = loopCode,
+                        text = entryCode,
                         style = smallCodeStyle,
                         modifier = Modifier.padding(horizontal = 8.dp),
                     )
@@ -212,7 +204,7 @@ fun StoryboardBuilder.Scene09_1_TimsortScene() {
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Text(
-                                llmGenerated("Goal: prove pushing a run onto a valid stack preserves stackInv"),
+                                "Goal: prove timsort is a proper sorting method (just like mergesort)",
                                 style = MaterialTheme.typography.subtitle2,
                                 color = highlight,
                             )

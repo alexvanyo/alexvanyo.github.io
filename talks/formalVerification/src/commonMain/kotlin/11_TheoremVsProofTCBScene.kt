@@ -18,7 +18,6 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -48,13 +47,13 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("What's in the Trusted Computing Base?"),
+                "What's in the Trusted Computing Base?",
                 style = MaterialTheme.typography.h3,
             )
             Spacer(Modifier.height(32.dp))
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 BulletText(
-                    llmGenerated("The theorem statement (the spec you review and trust)"),
+                    "The theorem statements (the spec you review and trust)",
                     style = MaterialTheme.typography.h5,
                 )
                 state.AnimatedVisibility(
@@ -62,19 +61,13 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated(
-                            buildAnnotatedString {
-                                append("The Lean Trusted Computing Base: Lean's small kernel + standard axioms (0 ")
-                                withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
-                                    append("sorry")
-                                }
-                                append(", Lean's ")
-                                withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
-                                    append("TODO()")
-                                }
-                                append(" for skipped proofs)")
+                        buildAnnotatedString {
+                            append("The Lean Trusted Computing Base: Lean's small kernel + standard axioms (0 ")
+                            withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
+                                append("sorry")
                             }
-                        ),
+                            append(")")
+                        },
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -83,7 +76,7 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("The connection between Lean and Kotlin"),
+                        "The connection between Lean and Kotlin",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -92,14 +85,12 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated(
-                            buildAnnotatedString {
-                                withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
-                                    append("Not")
-                                }
-                                append(" the proof body: you do not have to trust (or even read) it")
+                        buildAnnotatedString {
+                            withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
+                                append("Not")
                             }
-                        ),
+                            append(" the proof body: you do not have to trust (or even read) it")
+                        },
                         style = MaterialTheme.typography.h5,
                         color = LocalHighlightColor.current.invoke(),
                     )

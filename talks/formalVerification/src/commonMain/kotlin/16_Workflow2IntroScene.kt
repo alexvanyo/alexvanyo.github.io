@@ -1,10 +1,10 @@
-import components.llmGenerated
+import androidx.compose.ui.text.AnnotatedString
 import dev.bnorm.storyboard.StoryboardBuilder
 import templates.TitleSceneTemplate
 
 fun StoryboardBuilder.Scene16_Workflow2IntroScene() {
     TitleSceneTemplate(
-        title = llmGenerated("Workflow 2 (Experimental)"),
-        subtitle = llmGenerated("Generating Kotlin from Lean, and optimizing with proofs"),
+        title = AnnotatedString("Workflow 2"),
+        subtitle = AnnotatedString("Generating Kotlin from Lean, and optimizing with proofs"),
     )
 }

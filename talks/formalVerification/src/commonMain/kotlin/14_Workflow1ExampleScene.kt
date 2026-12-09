@@ -9,11 +9,11 @@ import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.text.highlight.Language
@@ -35,7 +35,7 @@ private val SIEVE_CACHE_BUG_KOTLIN = """
 
 fun StoryboardBuilder.Scene14_Workflow1ExampleScene() {
     HeaderBodySceneTemplate(
-        header = llmGenerated("Workflow 1: Lean as an executable spec"),
+        header = AnnotatedString("Workflow 1: Lean as an executable spec"),
     ) {
         val highlight = LocalHighlightColor.current.invoke()
         val codeStyle = LocalCodeStyle.current
@@ -55,16 +55,16 @@ fun StoryboardBuilder.Scene14_Workflow1ExampleScene() {
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
-                llmGenerated("Requirements \u2192 Lean 4 Model & Proofs \u2192 Idiomatic Kotlin (+ Tests)"),
+                "Requirements \u2192 Lean 4 Model & Proofs \u2192 Idiomatic Kotlin (+ Tests)",
                 style = MaterialTheme.typography.h6,
                 color = highlight,
             )
             BulletText(
-                llmGenerated("Formalizing the model surfaces edge cases and gives humans & LLMs an unambiguous, verified blueprint"),
+                "Formalizing the model surfaces edge cases and gives humans & LLMs an unambiguous, verified blueprint",
                 style = MaterialTheme.typography.body1,
             )
             BulletText(
-                llmGenerated("Modeling Kotlin's exact precedence in Lean broke the visited-bit proof on SieveCache.createLinks (aosp/4444056)"),
+                "Modeling Kotlin's exact precedence in Lean broke the visited-bit proof on SieveCache.createLinks (aosp/4444056)",
                 style = MaterialTheme.typography.body1,
                 color = highlight,
             )

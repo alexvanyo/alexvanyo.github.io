@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -55,7 +54,7 @@ fun StoryboardBuilder.Scene12_1_BeyondOneTimeProofsScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("Not just a one-time audit"),
+                "Not just a one-time audit",
                 style = MaterialTheme.typography.h3,
             )
             Spacer(Modifier.height(24.dp))
@@ -76,23 +75,23 @@ fun StoryboardBuilder.Scene12_1_BeyondOneTimeProofsScene() {
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
                         Text(
-                            llmGenerated("One-time correctness validation"),
+                            "One-time correctness validation",
                             style = MaterialTheme.typography.h5,
                             fontWeight = FontWeight.Medium,
                             color = mutedText,
                         )
                         BulletText(
-                            llmGenerated("Write code once, freeze it, spend months proving it"),
+                            "Write code once, freeze it, spend months proving it",
                             style = MaterialTheme.typography.h6,
                             color = mutedText,
                         )
                         BulletText(
-                            llmGenerated("Afraid to refactor or optimize because proofs break"),
+                            "Afraid to refactor or optimize because proofs break",
                             style = MaterialTheme.typography.h6,
                             color = mutedText,
                         )
                         BulletText(
-                            llmGenerated("Only practical for static, rarely changing systems"),
+                            "Only practical for static, rarely changing systems",
                             style = MaterialTheme.typography.h6,
                             color = mutedText,
                         )
@@ -116,21 +115,21 @@ fun StoryboardBuilder.Scene12_1_BeyondOneTimeProofsScene() {
                             verticalArrangement = Arrangement.spacedBy(14.dp),
                         ) {
                             Text(
-                                llmGenerated("Iterative changes with proofs"),
+                                "Iterative changes with proofs",
                                 style = MaterialTheme.typography.h5,
                                 fontWeight = FontWeight.Medium,
                                 color = highlight,
                             )
                             BulletText(
-                                llmGenerated("Keep the theorem (spec) fixed as a permanent contract"),
+                                "Keep the theorem (spec) fixed as a permanent contract",
                                 style = MaterialTheme.typography.h6,
                             )
                             BulletText(
-                                llmGenerated("Refactor, simplify, or optimize the implementation freely"),
+                                "Refactor, simplify, or optimize the implementation freely",
                                 style = MaterialTheme.typography.h6,
                             )
                             BulletText(
-                                llmGenerated("Re-prove on every change: Lean catches regressions mechanically"),
+                                "Re-prove on every change: Lean catches regressions mechanically",
                                 style = MaterialTheme.typography.h6,
                             )
                         }
@@ -145,7 +144,7 @@ fun StoryboardBuilder.Scene12_1_BeyondOneTimeProofsScene() {
                 enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
             ) {
                 Text(
-                    llmGenerated("Proofs turn from a one-time stamp into a living safety net for changing code"),
+                    "Proofs turn from a one-time stamp into a living safety net for changing code",
                     style = MaterialTheme.typography.h5,
                     color = highlight,
                 )

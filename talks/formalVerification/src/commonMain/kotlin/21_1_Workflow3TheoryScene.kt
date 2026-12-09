@@ -22,7 +22,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -53,14 +52,14 @@ fun StoryboardBuilder.Scene21_1_Workflow3TheoryScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("What is a Lean JVM?"),
+                "What is a Lean JVM?",
                 style = MaterialTheme.typography.h3,
             )
             Spacer(Modifier.height(24.dp))
 
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 BulletText(
-                    llmGenerated("JVM bytecode is a concrete description of what a program will do post-compilation"),
+                    "JVM bytecode is a concrete description of what a program will do post-compilation",
                     style = MaterialTheme.typography.h5,
                 )
                 state.AnimatedVisibility(
@@ -68,7 +67,7 @@ fun StoryboardBuilder.Scene21_1_Workflow3TheoryScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("If we write a JVM interpreter in Lean (a Lean JVM), bytecode execution becomes a pure Lean function"),
+                        "If we write a JVM interpreter in Lean (a Lean JVM), bytecode execution becomes a pure Lean function",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -77,7 +76,7 @@ fun StoryboardBuilder.Scene21_1_Workflow3TheoryScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("We can then state and prove theorems directly about how that bytecode behaves for all inputs"),
+                        "We can then state and prove theorems directly about how that bytecode behaves for all inputs",
                         style = MaterialTheme.typography.h5,
                         color = highlight,
                     )
@@ -107,12 +106,12 @@ fun StoryboardBuilder.Scene21_1_Workflow3TheoryScene() {
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(
-                                llmGenerated("JVM Bytecode"),
+                                "JVM Bytecode",
                                 style = MaterialTheme.typography.h6,
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                llmGenerated("Post-compilation spec"),
+                                "Post-compilation spec",
                                 style = MaterialTheme.typography.caption,
                                 textAlign = TextAlign.Center,
                             )
@@ -138,13 +137,13 @@ fun StoryboardBuilder.Scene21_1_Workflow3TheoryScene() {
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(
-                                llmGenerated("Lean JVM"),
+                                "Lean JVM",
                                 style = MaterialTheme.typography.h6,
                                 fontWeight = FontWeight.Bold,
                                 color = highlight,
                             )
                             Text(
-                                llmGenerated("JVM interpreter written in Lean"),
+                                "JVM interpreter written in Lean",
                                 style = MaterialTheme.typography.caption,
                                 textAlign = TextAlign.Center,
                             )
@@ -170,12 +169,12 @@ fun StoryboardBuilder.Scene21_1_Workflow3TheoryScene() {
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(
-                                llmGenerated("Formal Proofs"),
+                                "Formal Proofs",
                                 style = MaterialTheme.typography.h6,
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                llmGenerated("Validated bytecode behavior"),
+                                "Validated bytecode behavior",
                                 style = MaterialTheme.typography.caption,
                                 textAlign = TextAlign.Center,
                             )
