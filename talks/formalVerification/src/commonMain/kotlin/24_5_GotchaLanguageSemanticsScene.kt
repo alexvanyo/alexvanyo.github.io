@@ -27,7 +27,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -61,7 +60,7 @@ fun StoryboardBuilder.Scene24_5_GotchaLanguageSemanticsScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("Gotcha 6: Specific language semantics"),
+                "Gotcha 6: Specific language semantics",
                 style = MaterialTheme.typography.h4,
             )
             Spacer(Modifier.height(16.dp))
@@ -82,34 +81,30 @@ fun StoryboardBuilder.Scene24_5_GotchaLanguageSemanticsScene() {
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Text(
-                            llmGenerated("Rounding"),
+                            "Rounding",
                             style = MaterialTheme.typography.h6,
                             color = highlight,
                         )
                         BulletText(
-                            llmGenerated(
-                                buildAnnotatedString {
-                                    append("JVM truncates toward 0: ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("-3 / 2 == -1") }
-                                }
-                            ),
+                            buildAnnotatedString {
+                                append("JVM truncates toward 0: ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("-3 / 2 == -1") }
+                            },
                             style = MaterialTheme.typography.body1,
                             bulletGap = 8.dp,
                         )
                         BulletText(
-                            llmGenerated(
-                                buildAnnotatedString {
-                                    append("Lean ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("Int.ediv") }
-                                    append(" floors: ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("-3 / 2 = -2") }
-                                }
-                            ),
+                            buildAnnotatedString {
+                                append("Lean ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("Int.ediv") }
+                                append(" floors: ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("-3 / 2 = -2") }
+                            },
                             style = MaterialTheme.typography.body1,
                             bulletGap = 8.dp,
                         )
                         BulletText(
-                            llmGenerated("Float rounding modes (half-even vs. truncation)"),
+                            "Float rounding modes (half-even vs. truncation)",
                             style = MaterialTheme.typography.body1,
                             bulletGap = 8.dp,
                         )
@@ -131,35 +126,31 @@ fun StoryboardBuilder.Scene24_5_GotchaLanguageSemanticsScene() {
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Text(
-                            llmGenerated("Unsigned operations"),
+                            "Unsigned operations",
                             style = MaterialTheme.typography.h6,
                             color = highlight,
                         )
                         BulletText(
-                            llmGenerated(
-                                buildAnnotatedString {
-                                    append("Sign-extending ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("shr") }
-                                    append(" vs. zero-filling ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("ushr") }
-                                }
-                            ),
+                            buildAnnotatedString {
+                                append("Sign-extending ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("shr") }
+                                append(" vs. zero-filling ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("ushr") }
+                            },
                             style = MaterialTheme.typography.body1,
                             bulletGap = 8.dp,
                         )
                         BulletText(
-                            llmGenerated(
-                                buildAnnotatedString {
-                                    append("JVM masks shift amounts (")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("1 shl 32 == 1") }
-                                    append(")")
-                                }
-                            ),
+                            buildAnnotatedString {
+                                append("JVM masks shift amounts (")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("1 shl 32 == 1") }
+                                append(")")
+                            },
                             style = MaterialTheme.typography.body1,
                             bulletGap = 8.dp,
                         )
                         BulletText(
-                            llmGenerated("Signed vs. unsigned comparisons & widening casts"),
+                            "Signed vs. unsigned comparisons & widening casts",
                             style = MaterialTheme.typography.body1,
                             bulletGap = 8.dp,
                         )
@@ -181,44 +172,38 @@ fun StoryboardBuilder.Scene24_5_GotchaLanguageSemanticsScene() {
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Text(
-                            llmGenerated("Modulo"),
+                            "Modulo",
                             style = MaterialTheme.typography.h6,
                             color = highlight,
                         )
                         BulletText(
-                            llmGenerated(
-                                buildAnnotatedString {
-                                    append("Kotlin ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("%") }
-                                    append(" is remainder: ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("-7 % 3 == -1") }
-                                }
-                            ),
+                            buildAnnotatedString {
+                                append("Kotlin ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("%") }
+                                append(" is remainder: ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("-7 % 3 == -1") }
+                            },
                             style = MaterialTheme.typography.body1,
                             bulletGap = 8.dp,
                         )
                         BulletText(
-                            llmGenerated(
-                                buildAnnotatedString {
-                                    append("Lean ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("Int.emod") }
-                                    append(" is non-negative: ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("-7 % 3 = 2") }
-                                }
-                            ),
+                            buildAnnotatedString {
+                                append("Lean ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("Int.emod") }
+                                append(" is non-negative: ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("-7 % 3 = 2") }
+                            },
                             style = MaterialTheme.typography.body1,
                             bulletGap = 8.dp,
                         )
                         BulletText(
-                            llmGenerated(
-                                buildAnnotatedString {
-                                    append("Use ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("Int.tdiv") }
-                                    append(" / ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("Int.tmod") }
-                                    append(" to match JVM")
-                                }
-                            ),
+                            buildAnnotatedString {
+                                append("Use ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("Int.tdiv") }
+                                append(" / ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("Int.tmod") }
+                                append(" to match JVM")
+                            },
                             style = MaterialTheme.typography.body1,
                             bulletGap = 8.dp,
                         )
@@ -233,7 +218,7 @@ fun StoryboardBuilder.Scene24_5_GotchaLanguageSemanticsScene() {
                 enter = expandVertically(expandFrom = Alignment.Top),
             ) {
                 BulletText(
-                    llmGenerated("Match the target language's exact operator semantics, or you're verifying a different language"),
+                    "Match the target language's exact operator semantics, or you're verifying a different language",
                     style = MaterialTheme.typography.h6,
                     color = highlight,
                 )

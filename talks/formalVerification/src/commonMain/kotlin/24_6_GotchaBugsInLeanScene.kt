@@ -23,7 +23,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -64,7 +63,7 @@ fun StoryboardBuilder.Scene24_6_GotchaBugsInLeanScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("Gotcha 1: Bugs in Lean itself"),
+                "Gotcha 1: Bugs in Lean itself",
                 style = MaterialTheme.typography.h4,
             )
             Spacer(Modifier.height(14.dp))
@@ -95,7 +94,7 @@ fun StoryboardBuilder.Scene24_6_GotchaBugsInLeanScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Lean's reference kernel is small, but it's still C++ code in your Trusted Computing Base, so soundness & memory bugs happen"),
+                        "Lean's reference kernel is small, but it's still C++ code in your Trusted Computing Base, so soundness & memory bugs happen",
                         style = MaterialTheme.typography.h6,
                     )
                 }
@@ -105,7 +104,7 @@ fun StoryboardBuilder.Scene24_6_GotchaBugsInLeanScene() {
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         BulletText(
-                            llmGenerated("Defense: independent, more paranoid kernels check exported proof terms:"),
+                            "Defense: independent, more paranoid kernels check exported proof terms:",
                             style = MaterialTheme.typography.h6,
                         )
                         Column(
@@ -113,27 +112,23 @@ fun StoryboardBuilder.Scene24_6_GotchaBugsInLeanScene() {
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             BulletText(
-                                llmGenerated(
-                                    buildAnnotatedString {
-                                        withStyle(SpanStyle(fontFamily = monoFont)) { append("leanchecker-paranoid") }
-                                        append(": official kernel with a memory-hardened allocator")
-                                    }
-                                ),
+                                buildAnnotatedString {
+                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("leanchecker-paranoid") }
+                                    append(": official kernel with a memory-hardened allocator")
+                                },
                                 style = MaterialTheme.typography.body1,
                                 bulletGap = 8.dp,
                             )
                             BulletText(
-                                llmGenerated(
-                                    buildAnnotatedString {
-                                        withStyle(SpanStyle(fontFamily = monoFont)) { append("nanoda") }
-                                        append(" (Rust), ")
-                                        withStyle(SpanStyle(fontFamily = monoFont)) { append("lean4lean") }
-                                        append(" (Lean), ")
-                                        withStyle(SpanStyle(fontFamily = monoFont)) { append("con-leche") }
-                                        append(" (formally verified in Lean) & ")
-                                        withStyle(SpanStyle(fontFamily = monoFont)) { append("con-ron") }
-                                    }
-                                ),
+                                buildAnnotatedString {
+                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("nanoda") }
+                                    append(" (Rust), ")
+                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("lean4lean") }
+                                    append(" (Lean), ")
+                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("con-leche") }
+                                    append(" (formally verified in Lean) & ")
+                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("con-ron") }
+                                },
                                 style = MaterialTheme.typography.body1,
                                 bulletGap = 8.dp,
                             )
@@ -145,13 +140,11 @@ fun StoryboardBuilder.Scene24_6_GotchaBugsInLeanScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated(
-                            buildAnnotatedString {
-                                append("Run ")
-                                withStyle(SpanStyle(fontFamily = monoFont)) { append("lake check --paranoid") }
-                                append(": a proof is accepted only when every independent kernel agrees")
-                            }
-                        ),
+                        buildAnnotatedString {
+                            append("Run ")
+                            withStyle(SpanStyle(fontFamily = monoFont)) { append("lake check --paranoid") }
+                            append(": a proof is accepted only when every independent kernel agrees")
+                        },
                         style = MaterialTheme.typography.h6,
                         color = highlight,
                     )

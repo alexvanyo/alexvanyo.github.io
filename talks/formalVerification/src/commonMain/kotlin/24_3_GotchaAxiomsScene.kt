@@ -24,7 +24,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -71,7 +70,7 @@ fun StoryboardBuilder.Scene24_3_GotchaAxiomsScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("Gotcha 4: Bad axioms & trust escapes"),
+                "Gotcha 4: Bad axioms & trust escapes",
                 style = MaterialTheme.typography.h4,
             )
             Spacer(Modifier.height(14.dp))
@@ -102,19 +101,17 @@ fun StoryboardBuilder.Scene24_3_GotchaAxiomsScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated(
-                            buildAnnotatedString {
-                                append("Custom ")
-                                withStyle(SpanStyle(fontFamily = monoFont)) { append("axiom") }
-                                append(", ")
-                                withStyle(SpanStyle(fontFamily = monoFont)) { append("sorry") }
-                                append(", ")
-                                withStyle(SpanStyle(fontFamily = monoFont)) { append("unsafe") }
-                                append(", or ")
-                                withStyle(SpanStyle(fontFamily = monoFont)) { append("@[implemented_by]") }
-                                append(" (unchecked runtime swap) silently bypass the kernel")
-                            }
-                        ),
+                        buildAnnotatedString {
+                            append("Custom ")
+                            withStyle(SpanStyle(fontFamily = monoFont)) { append("axiom") }
+                            append(", ")
+                            withStyle(SpanStyle(fontFamily = monoFont)) { append("sorry") }
+                            append(", ")
+                            withStyle(SpanStyle(fontFamily = monoFont)) { append("unsafe") }
+                            append(", or ")
+                            withStyle(SpanStyle(fontFamily = monoFont)) { append("@[implemented_by]") }
+                            append(" (unchecked runtime swap) silently bypass the kernel")
+                        },
                         style = MaterialTheme.typography.h6,
                     )
                 }
@@ -123,12 +120,10 @@ fun StoryboardBuilder.Scene24_3_GotchaAxiomsScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated(
-                            buildAnnotatedString {
-                                withStyle(SpanStyle(fontFamily = monoFont)) { append("native_decide") }
-                                append(" executes compiled code instead of stepping through the kernel")
-                            }
-                        ),
+                        buildAnnotatedString {
+                            withStyle(SpanStyle(fontFamily = monoFont)) { append("native_decide") }
+                            append(" executes compiled code instead of stepping through the kernel")
+                        },
                         style = MaterialTheme.typography.h6,
                     )
                 }
@@ -138,13 +133,11 @@ fun StoryboardBuilder.Scene24_3_GotchaAxiomsScene() {
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         BulletText(
-                            llmGenerated(
-                                buildAnnotatedString {
-                                    append("Defend in CI with ")
-                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("#print axioms") }
-                                    append(" and allow only Lean's 3 standard axioms:")
-                                }
-                            ),
+                            buildAnnotatedString {
+                                append("Defend in CI with ")
+                                withStyle(SpanStyle(fontFamily = monoFont)) { append("#print axioms") }
+                                append(" and allow only Lean's 3 standard axioms:")
+                            },
                             style = MaterialTheme.typography.h6,
                             color = highlight,
                         )
@@ -153,34 +146,28 @@ fun StoryboardBuilder.Scene24_3_GotchaAxiomsScene() {
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             BulletText(
-                                llmGenerated(
-                                    buildAnnotatedString {
-                                        withStyle(SpanStyle(fontFamily = monoFont)) { append("propext") }
-                                        append(": propositional extensionality (")
-                                        withStyle(SpanStyle(fontFamily = monoFont)) { append("(p \u2194 q) \u2192 p = q") }
-                                        append(")")
-                                    }
-                                ),
+                                buildAnnotatedString {
+                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("propext") }
+                                    append(": propositional extensionality (")
+                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("(p \u2194 q) \u2192 p = q") }
+                                    append(")")
+                                },
                                 style = MaterialTheme.typography.body1,
                                 bulletGap = 8.dp,
                             )
                             BulletText(
-                                llmGenerated(
-                                    buildAnnotatedString {
-                                        withStyle(SpanStyle(fontFamily = monoFont)) { append("Classical.choice") }
-                                        append(": axiom of choice (enables classical logic & excluded middle)")
-                                    }
-                                ),
+                                buildAnnotatedString {
+                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("Classical.choice") }
+                                    append(": axiom of choice (enables classical logic & excluded middle)")
+                                },
                                 style = MaterialTheme.typography.body1,
                                 bulletGap = 8.dp,
                             )
                             BulletText(
-                                llmGenerated(
-                                    buildAnnotatedString {
-                                        withStyle(SpanStyle(fontFamily = monoFont)) { append("Quot.sound") }
-                                        append(": quotient soundness (equivalent elements map to equal quotients)")
-                                    }
-                                ),
+                                buildAnnotatedString {
+                                    withStyle(SpanStyle(fontFamily = monoFont)) { append("Quot.sound") }
+                                    append(": quotient soundness (equivalent elements map to equal quotients)")
+                                },
                                 style = MaterialTheme.typography.body1,
                                 bulletGap = 8.dp,
                             )

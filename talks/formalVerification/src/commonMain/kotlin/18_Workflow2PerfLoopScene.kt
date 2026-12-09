@@ -19,7 +19,6 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -48,12 +47,12 @@ fun StoryboardBuilder.Scene18_Workflow2PerfLoopScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("Optimizing with a safety net"),
+                "Optimizing with a safety net",
                 style = MaterialTheme.typography.h3,
             )
             Spacer(Modifier.height(16.dp))
             Text(
-                llmGenerated("Benchmark \u2192 Optimize tricky algorithm / bit-twiddling \u2192 Re-prove correctness"),
+                "Benchmark \u2192 Optimize tricky algorithm / bit-twiddling \u2192 Re-prove correctness",
                 style = MaterialTheme.typography.h5,
                 color = LocalHighlightColor.current.invoke(),
             )
@@ -64,7 +63,7 @@ fun StoryboardBuilder.Scene18_Workflow2PerfLoopScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Single-pass insertion probing: eliminates redundant second probe pass"),
+                        "Single-pass insertion probing: eliminates redundant second probe pass",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -73,16 +72,14 @@ fun StoryboardBuilder.Scene18_Workflow2PerfLoopScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated(
-                            buildAnnotatedString {
-                                append("Mask-free shift in ")
-                                withStyle(SpanStyle(fontFamily = jetBrainsMono)) { append("group()") }
-                                append(": ")
-                                withStyle(SpanStyle(fontFamily = jetBrainsMono)) { append("((hi shl 1) shl b.inv())") }
-                                append(" \u2192 ARM64 ")
-                                withStyle(SpanStyle(fontFamily = jetBrainsMono)) { append("mvn") }
-                            }
-                        ),
+                        buildAnnotatedString {
+                            append("Mask-free shift in ")
+                            withStyle(SpanStyle(fontFamily = jetBrainsMono)) { append("group()") }
+                            append(": ")
+                            withStyle(SpanStyle(fontFamily = jetBrainsMono)) { append("((hi shl 1) shl b.inv())") }
+                            append(" \u2192 ARM64 ")
+                            withStyle(SpanStyle(fontFamily = jetBrainsMono)) { append("mvn") }
+                        },
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -91,7 +88,7 @@ fun StoryboardBuilder.Scene18_Workflow2PerfLoopScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Hoisted H2 pattern replication & branchless metadata clone mirroring"),
+                        "Hoisted H2 pattern replication & branchless metadata clone mirroring",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -101,30 +98,26 @@ fun StoryboardBuilder.Scene18_Workflow2PerfLoopScene() {
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         BulletText(
-                            llmGenerated(
-                                buildAnnotatedString {
-                                    append("Vectorized bitmask iteration (")
-                                    withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
-                                        append("countTrailingZeroBits() ushr 3")
-                                    }
-                                    append(")")
+                            buildAnnotatedString {
+                                append("Vectorized bitmask iteration (")
+                                withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
+                                    append("countTrailingZeroBits() ushr 3")
                                 }
-                            ),
+                                append(")")
+                            },
                             style = MaterialTheme.typography.h5,
                         )
                         Text(
-                            llmGenerated(
-                                buildAnnotatedString {
-                                    append("Merged in AndroidX: ")
-                                    withLink(
-                                        LinkAnnotation.Url("https://android-review.googlesource.com/c/platform/frameworks/support/+/4358867")
-                                    ) { append("aosp/4358867") }
-                                    append(" & ")
-                                    withLink(
-                                        LinkAnnotation.Url("https://android-review.googlesource.com/c/platform/frameworks/support/+/4335656")
-                                    ) { append("aosp/4335656") }
-                                }
-                            ),
+                            buildAnnotatedString {
+                                append("Merged in AndroidX: ")
+                                withLink(
+                                    LinkAnnotation.Url("https://android-review.googlesource.com/c/platform/frameworks/support/+/4358867")
+                                ) { append("aosp/4358867") }
+                                append(" & ")
+                                withLink(
+                                    LinkAnnotation.Url("https://android-review.googlesource.com/c/platform/frameworks/support/+/4335656")
+                                ) { append("aosp/4335656") }
+                            },
                             style = MaterialTheme.typography.body1,
                         )
                     }

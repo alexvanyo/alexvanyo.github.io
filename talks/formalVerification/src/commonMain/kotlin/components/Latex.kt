@@ -443,7 +443,6 @@ fun LatexText(
     modifier: Modifier = Modifier,
     style: TextStyle = LocalTextStyle.current,
     color: Color = Color.Unspecified,
-    llmGenerated: Boolean = false,
 ) {
     val segments = remember(text) { parseInlineSegments(text) }
     val resolvedColor = when {
@@ -454,14 +453,10 @@ fun LatexText(
     val fontSize = if (style.fontSize != TextUnit.Unspecified) style.fontSize else 20.sp
     val density = LocalDensity.current
     val lineGapPx = with(density) { (fontSize * 0.35f).toPx().roundToInt() }
-    val badgeGapPx = with(density) { (fontSize * 0.30f).toPx().roundToInt() }
 
     Layout(
         modifier = modifier,
         content = {
-            if (llmGenerated) {
-                LlmGeneratedBadge()
-            }
             for (segment in segments) {
                 when (segment) {
                     is InlineSegment.Prose -> {
@@ -492,15 +487,14 @@ fun LatexText(
         var currentLine = mutableListOf<LineItem>()
         var currentLineWidth = 0
 
-        for ((idx, p) in placeables.withIndex()) {
-            val extraGap = if (llmGenerated && idx == 0) badgeGapPx else 0
+        for (p in placeables) {
             if (currentLine.isNotEmpty() && currentLineWidth + p.width > maxWidth) {
                 lines.add(currentLine)
                 currentLine = mutableListOf()
                 currentLineWidth = 0
             }
-            currentLine.add(LineItem(p, extraGap))
-            currentLineWidth += p.width + extraGap
+            currentLine.add(LineItem(p, 0))
+            currentLineWidth += p.width
         }
         if (currentLine.isNotEmpty()) {
             lines.add(currentLine)

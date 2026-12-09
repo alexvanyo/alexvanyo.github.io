@@ -17,11 +17,13 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import components.BulletText
-import components.llmGenerated
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.easel.assist.SceneCaption
 import dev.bnorm.storyboard.layout.template.SceneEnter
@@ -67,7 +69,7 @@ fun StoryboardBuilder.Scene24_2_GotchaBadSpecScene() {
             modifier = Modifier.padding(32.dp).fillMaxSize(),
         ) {
             Text(
-                llmGenerated("Gotcha 2: Bad theorems & vacuous assumptions"),
+                "Gotcha 2: Bad theorems & vacuous assumptions",
                 style = MaterialTheme.typography.h4,
             )
             Spacer(Modifier.height(18.dp))
@@ -98,7 +100,13 @@ fun StoryboardBuilder.Scene24_2_GotchaBadSpecScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Contradictory or impossible assumptions let you prove anything (False \u2192 P is always true)"),
+                        buildAnnotatedString {
+                            append("Contradictory or impossible assumptions let you prove anything (")
+                            withStyle(SpanStyle(fontFamily = monoFont)) {
+                                append("False \u2192 P")
+                            }
+                            append(" is always true)")
+                        },
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -107,7 +115,7 @@ fun StoryboardBuilder.Scene24_2_GotchaBadSpecScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("Under-specified theorems can be satisfied by trivial or broken code"),
+                        "Under-specified theorems can be satisfied by trivial or broken code",
                         style = MaterialTheme.typography.h5,
                     )
                 }
@@ -116,7 +124,7 @@ fun StoryboardBuilder.Scene24_2_GotchaBadSpecScene() {
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        llmGenerated("LLMs will eagerly exploit spec loopholes; always review theorem statements and hypotheses"),
+                        "LLMs will eagerly exploit spec loopholes; always review or generate statements and hypotheses",
                         style = MaterialTheme.typography.h5,
                         color = highlight,
                     )

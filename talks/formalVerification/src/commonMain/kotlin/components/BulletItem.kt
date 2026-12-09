@@ -130,7 +130,6 @@ fun BulletLatexText(
     modifier: Modifier = Modifier,
     style: TextStyle = MaterialTheme.typography.h5,
     color: Color = Color.Unspecified,
-    llmGenerated: Boolean = false,
     bulletGap: Dp = 12.dp,
 ) {
     BulletItem(
@@ -143,7 +142,6 @@ fun BulletLatexText(
             text = text,
             style = style,
             color = color,
-            llmGenerated = llmGenerated,
         )
     }
 }
