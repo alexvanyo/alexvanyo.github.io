@@ -40,8 +40,19 @@ import theme.LocalCodeStyle
 import theme.highlightLean
 import theme.jetBrainsMono
 
-private val TIMSORT_HELPERS = """
+private val TIMSORT_ENTRY = """
+def timsort (xs : List Nat) : List Nat :=
+  runSortLoop (maxStack xs.length) [] xs
+""".trimIndent()
+
+private val TIMSORT_LOOP = """
 def splitRun (x : Nat) (xs : List Nat) : List Nat × List Nat := -- ...
+
+def runSortLoop (cap : Nat) (stack : List (List Nat)) : List Nat → List Nat
+  | [] => stack.foldl (fun acc r => merge r acc) []
+  | x :: xs => let (run, rem) := splitRun x xs
+               if stack.length + 1 > cap then []
+               else runSortLoop cap (mergeCollapse (run :: stack)) rem
 """.trimIndent()
 
 private val RUNSORT_MERGE_COLLAPSE = """
@@ -58,17 +69,6 @@ def mergeCollapse : List (List Nat) → List (List Nat)
 termination_by s => s.length
 """.trimIndent()
 
-private val TIMSORT_ENTRY = """
-def runSortLoop (cap : Nat) (stack : List (List Nat)) : List Nat → List Nat
-  | [] => stack.foldl (fun acc r => merge r acc) []
-  | x :: xs => let (run, rem) := splitRun x xs
-               let s' := mergeCollapse (run :: stack)
-               if s'.length > cap then [] else runSortLoop cap s' rem
-
-def timsort (xs : List Nat) : List Nat :=
-  runSortLoop (maxStack xs.length) [] xs
-""".trimIndent()
-
 private val TIMSORT_GOAL_LEAN = """
 theorem timsort_sorted (xs : List Nat) :
     let ys := timsort xs
@@ -81,7 +81,7 @@ theorem timsort_permutation (xs : List Nat) :
 @OptIn(ExperimentalTransitionApi::class)
 fun StoryboardBuilder.Scene09_1_TimsortScene() {
     scene(
-        frameCount = 2,
+        frameCount = 4,
         enterTransition = SceneEnter(Alignment.CenterEnd),
         exitTransition = SceneExit(Alignment.CenterEnd),
     ) {
@@ -90,18 +90,21 @@ fun StoryboardBuilder.Scene09_1_TimsortScene() {
         val highlight = LocalHighlightColor.current.invoke()
         val monoFont = jetBrainsMono
 
-        val helpersCode = remember(codeStyle) { TIMSORT_HELPERS.highlightLean(codeStyle) }
-        val mergeCollapseCode = remember(codeStyle) { RUNSORT_MERGE_COLLAPSE.highlightLean(codeStyle) }
         val entryCode = remember(codeStyle) { TIMSORT_ENTRY.highlightLean(codeStyle) }
+        val loopCode = remember(codeStyle) { TIMSORT_LOOP.highlightLean(codeStyle) }
+        val mergeCollapseCode = remember(codeStyle) { RUNSORT_MERGE_COLLAPSE.highlightLean(codeStyle) }
         val goalCode = remember(codeStyle) { TIMSORT_GOAL_LEAN.highlightLean(codeStyle) }
 
-        val zoomedIn = state.currentState >= 1
+        val zoomedIn = state.currentState >= 3
         val focusFontSize by animateFloatAsState(if (zoomedIn) 13.sp.value else 10.5.sp.value)
         val focusLineHeight by animateFloatAsState(if (zoomedIn) 18.sp.value else 14.sp.value)
-        val focusBorderColor by animateColorAsState(if (zoomedIn) highlight else Color.Gray.copy(alpha = 0.35f))
+        val focusBorderColor by animateColorAsState(if (zoomedIn) highlight else Color.Gray.copy(alpha = 0.45f))
         val focusBgColor by animateColorAsState(
             if (zoomedIn) highlight.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.03f)
         )
+
+        val entryFontSize by animateFloatAsState(if (state.currentState == 0) 15.sp.value else 10.sp.value)
+        val entryLineHeight by animateFloatAsState(if (state.currentState == 0) 21.sp.value else 14.sp.value)
 
         val smallCodeStyle = TextStyle(
             fontFamily = monoFont,
@@ -111,12 +114,11 @@ fun StoryboardBuilder.Scene09_1_TimsortScene() {
 
         SceneCaption {
             Text(
-                "Walk through Timsort as if we're implementing and trying to verify it ourselves (save the 2015 bug reveal for the next slide!). " +
-                    "Frame 0 shows the whole Timsort structure anchored on `def timsort (xs : List Nat) : List Nat`: split into natural sorted runs, " +
-                    "push onto a fixed-size stack (`cap = maxStack xs.length`), and collapse adjacent runs in `mergeCollapse` so every run's length " +
-                    "stays strictly greater than the sum of the two run lengths above it (Fibonacci growth bounds the stack height). " +
-                    "Frame 1 zooms into `mergeCollapse` and states the exact same two correctness theorems we proved for Mergesort: " +
-                    "`timsort_sorted` and `timsort_permutation`."
+                "Build up Timsort piece by piece (save the 2015 bug reveal for the next slide!). " +
+                    "Frame 0: Anchor on `def timsort (xs : List Nat) : List Nat` — find natural sorted runs and push onto a fixed-size stack (`cap = maxStack xs.length`). " +
+                    "Frame 1: Reveal `splitRun` and `runSortLoop` — push each run, call `mergeCollapse`, and bail out if the stack ever exceeds `cap`. " +
+                    "Frame 2: Reveal the run-length invariant (every run's length > sum of the two run lengths above it, keeping stack height Fibonacci-bounded) and `mergeCollapse`. " +
+                    "Frame 3: Focus on `mergeCollapse` and state the exact same sorting correctness goals we wrote for Mergesort (`timsort_sorted` and `timsort_permutation`)."
             )
         }
 
@@ -134,61 +136,78 @@ fun StoryboardBuilder.Scene09_1_TimsortScene() {
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 state.AnimatedVisibility(
-                    visible = { it == 0 },
+                    visible = { it <= 2 },
                     enter = fadeIn() + expandVertically(),
                     exit = fadeOut() + shrinkVertically(),
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         BulletText(
                             "Find natural sorted runs and push onto a fixed-size stack",
                             style = MaterialTheme.typography.body1,
                             bulletGap = 8.dp,
                         )
                         Text(
-                            text = helpersCode,
-                            style = smallCodeStyle,
+                            text = entryCode,
+                            style = TextStyle(
+                                fontFamily = monoFont,
+                                fontSize = entryFontSize.sp,
+                                lineHeight = entryLineHeight.sp,
+                            ),
                             modifier = Modifier.padding(horizontal = 8.dp),
-                        )
-                        BulletText(
-                            "Invariant: every run's length > sum of the two run lengths above it",
-                            style = MaterialTheme.typography.body1,
-                            color = highlight,
-                            bulletGap = 8.dp,
                         )
                     }
                 }
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(focusBgColor, RoundedCornerShape(8.dp))
-                        .border(1.5.dp, focusBorderColor, RoundedCornerShape(8.dp))
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                ) {
-                    Text(
-                        text = mergeCollapseCode,
-                        style = TextStyle(
-                            fontFamily = monoFont,
-                            fontSize = focusFontSize.sp,
-                            lineHeight = focusLineHeight.sp,
-                        ),
-                    )
-                }
-
                 state.AnimatedVisibility(
-                    visible = { it == 0 },
-                    enter = fadeIn() + expandVertically(),
+                    visible = { it in 1..2 },
+                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
                     exit = fadeOut() + shrinkVertically(),
                 ) {
                     Text(
-                        text = entryCode,
+                        text = loopCode,
                         style = smallCodeStyle,
                         modifier = Modifier.padding(horizontal = 8.dp),
                     )
                 }
 
                 state.AnimatedVisibility(
-                    visible = { it >= 1 },
+                    visible = { it == 2 },
+                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
+                    exit = fadeOut() + shrinkVertically(),
+                ) {
+                    BulletText(
+                        "Invariant: every run's length > sum of the two run lengths above it",
+                        style = MaterialTheme.typography.body1,
+                        color = highlight,
+                        bulletGap = 8.dp,
+                    )
+                }
+
+                state.AnimatedVisibility(
+                    visible = { it >= 2 },
+                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
+                    exit = fadeOut() + shrinkVertically(),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(focusBgColor, RoundedCornerShape(8.dp))
+                            .border(1.5.dp, focusBorderColor, RoundedCornerShape(8.dp))
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                    ) {
+                        Text(
+                            text = mergeCollapseCode,
+                            style = TextStyle(
+                                fontFamily = monoFont,
+                                fontSize = focusFontSize.sp,
+                                lineHeight = focusLineHeight.sp,
+                            ),
+                        )
+                    }
+                }
+
+                state.AnimatedVisibility(
+                    visible = { it >= 3 },
                     enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
                     exit = fadeOut() + shrinkVertically(),
                 ) {

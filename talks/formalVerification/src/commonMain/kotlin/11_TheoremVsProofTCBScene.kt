@@ -28,7 +28,7 @@ import theme.jetBrainsMono
 @OptIn(ExperimentalTransitionApi::class)
 fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
     scene(
-        frameCount = 4,
+        frameCount = 5,
         enterTransition = SceneEnter(Alignment.CenterEnd),
         exitTransition = SceneExit(Alignment.CenterEnd),
     ) {
@@ -52,17 +52,22 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
             )
             Spacer(Modifier.height(32.dp))
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                BulletText(
-                    "The theorem statements (the spec you review and trust)",
-                    style = MaterialTheme.typography.h5,
-                )
                 state.AnimatedVisibility(
                     visible = { it >= 1 },
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
+                        "The theorem statements (the spec you review and trust)",
+                        style = MaterialTheme.typography.h5,
+                    )
+                }
+                state.AnimatedVisibility(
+                    visible = { it >= 2 },
+                    enter = expandVertically(expandFrom = Alignment.Top),
+                ) {
+                    BulletText(
                         buildAnnotatedString {
-                            append("The Lean Trusted Computing Base: Lean's small kernel + standard axioms (0 ")
+                            append("The Lean Trusted Computing Base: Lean's small kernel + standard axioms\n(0 ")
                             withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
                                 append("sorry")
                             }
@@ -72,7 +77,7 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
                     )
                 }
                 state.AnimatedVisibility(
-                    visible = { it >= 2 },
+                    visible = { it >= 3 },
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
@@ -81,7 +86,7 @@ fun StoryboardBuilder.Scene11_TheoremVsProofTCBScene() {
                     )
                 }
                 state.AnimatedVisibility(
-                    visible = { it >= 3 },
+                    visible = { it >= 4 },
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(

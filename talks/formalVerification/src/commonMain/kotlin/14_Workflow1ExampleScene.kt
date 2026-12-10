@@ -53,19 +53,19 @@ fun StoryboardBuilder.Scene14_Workflow1ExampleScene() {
             )
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(
                 "Requirements \u2192 Lean 4 Model & Proofs \u2192 Idiomatic Kotlin (+ Tests)",
-                style = MaterialTheme.typography.h6,
+                style = MaterialTheme.typography.h5,
                 color = highlight,
             )
             BulletText(
-                "Formalizing the model surfaces edge cases and gives humans & LLMs an unambiguous, verified blueprint",
-                style = MaterialTheme.typography.body1,
+                "Formalizing the model surfaces edge cases or bugs",
+                style = MaterialTheme.typography.h5,
             )
             BulletText(
                 "Modeling Kotlin's exact precedence in Lean broke the visited-bit proof on SieveCache.createLinks (aosp/4444056)",
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.h5,
                 color = highlight,
             )
 
@@ -80,10 +80,10 @@ fun StoryboardBuilder.Scene14_Workflow1ExampleScene() {
                     text = highlightedCode,
                     style = TextStyle(
                         fontFamily = monoFont,
-                        fontSize = 12.sp,
-                        lineHeight = 16.5.sp,
+                        fontSize = 13.5.sp,
+                        lineHeight = 18.5.sp,
                     ),
-                    modifier = Modifier.padding(12.dp),
+                    modifier = Modifier.padding(14.dp),
                 )
             }
         }

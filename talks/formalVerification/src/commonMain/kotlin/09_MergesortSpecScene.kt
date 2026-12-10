@@ -2,6 +2,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.ExperimentalTransitionApi
 import androidx.compose.animation.core.createChildTransition
 import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -18,7 +19,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import components.BulletText
 import dev.bnorm.storyboard.StoryboardBuilder
 import dev.bnorm.storyboard.layout.template.SceneEnter
 import dev.bnorm.storyboard.layout.template.SceneExit
@@ -30,23 +30,34 @@ import theme.jetBrainsMono
 @OptIn(ExperimentalTransitionApi::class)
 fun StoryboardBuilder.Scene09_MergesortSpecScene() {
     scene(
-        frameCount = 4,
+        frameCount = 5,
         enterTransition = SceneEnter(Alignment.CenterEnd),
         exitTransition = SceneExit(Alignment.CenterEnd),
     ) {
         val state = transition.createChildTransition { it.toValue() }
         val codeStyle = LocalCodeStyle.current
+        val highlight = LocalHighlightColor.current.invoke()
         val sortedTheorem = remember(codeStyle) {
             """
-                |theorem mergesort_sorted (xs : List Nat) :
+                |theorem mergesort_sorted (xs : List Item) :
                 |    let ys := mergesort xs
-                |    ∀ i (h : i + 1 < ys.length), ys[i] ≤ ys[i + 1] := Impl
+                |    ∀ i (h : i + 1 < ys.length), ys[i].key ≤ ys[i + 1].key := Impl
             """.trimMargin().highlightLean(codeStyle)
+        }
+        val badsortDef = remember(codeStyle) {
+            "def badsort (_ : List Item) : List Item := []".highlightLean(codeStyle)
         }
         val permTheorem = remember(codeStyle) {
             """
-                |theorem mergesort_permutation (xs : List Nat) :
+                |theorem mergesort_permutation (xs : List Item) :
                 |    ∀ x, (mergesort xs).count x = xs.count x := Impl
+            """.trimMargin().highlightLean(codeStyle)
+        }
+        val stableTheorem = remember(codeStyle) {
+            """
+                |theorem mergesort_stable (xs : List Item) :
+                |    ∀ k, (mergesort xs).filter (fun x => x.key == k) =
+                |         xs.filter (fun x => x.key == k) := Impl
             """.trimMargin().highlightLean(codeStyle)
         }
 
@@ -57,9 +68,9 @@ fun StoryboardBuilder.Scene09_MergesortSpecScene() {
                 "What does \"correct\" even mean?",
                 style = MaterialTheme.typography.h3,
             )
-            Spacer(Modifier.height(32.dp))
+            Spacer(Modifier.height(28.dp))
             Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                BulletText(
+                Text(
                     buildAnnotatedString {
                         withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
                             append(sortedTheorem)
@@ -69,13 +80,13 @@ fun StoryboardBuilder.Scene09_MergesortSpecScene() {
                 )
                 state.AnimatedVisibility(
                     visible = { it >= 1 },
-                    enter = expandVertically(expandFrom = Alignment.Top),
+                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
                 ) {
-                    BulletText(
+                    Text(
                         buildAnnotatedString {
                             append("Wait: ")
                             withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
-                                append("fun sort(xs: List<Int>) = emptyList<Int>()")
+                                append(badsortDef)
                             }
                             append(" is ")
                             withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
@@ -88,9 +99,9 @@ fun StoryboardBuilder.Scene09_MergesortSpecScene() {
                 }
                 state.AnimatedVisibility(
                     visible = { it >= 2 },
-                    enter = expandVertically(expandFrom = Alignment.Top),
+                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
                 ) {
-                    BulletText(
+                    Text(
                         buildAnnotatedString {
                             withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
                                 append(permTheorem)
@@ -101,11 +112,25 @@ fun StoryboardBuilder.Scene09_MergesortSpecScene() {
                 }
                 state.AnimatedVisibility(
                     visible = { it >= 3 },
-                    enter = expandVertically(expandFrom = Alignment.Top),
+                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
                 ) {
-                    BulletText(
+                    Text(
+                        buildAnnotatedString {
+                            withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
+                                append(stableTheorem)
+                            }
+                        },
+                        style = MaterialTheme.typography.h6,
+                    )
+                }
+                state.AnimatedVisibility(
+                    visible = { it >= 4 },
+                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
+                ) {
+                    Text(
                         "A proof is only as strong as the specification you write",
                         style = MaterialTheme.typography.h5,
+                        color = highlight,
                     )
                 }
             }

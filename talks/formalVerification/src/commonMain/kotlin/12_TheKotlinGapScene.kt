@@ -1,8 +1,6 @@
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.ExperimentalTransitionApi
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.createChildTransition
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,9 +15,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -45,6 +45,7 @@ fun StoryboardBuilder.Scene12_TheKotlinGapScene() {
         val leanBox = remember { LayoutCoordinatesHolder() }
         val kotlinBox = remember { LayoutCoordinatesHolder() }
         val highlight = LocalHighlightColor.current.invoke()
+        val revealAlpha by animateFloatAsState(if (state.currentState >= 1) 1f else 0f)
 
         SceneCaption {
             Text(
@@ -136,21 +137,16 @@ fun StoryboardBuilder.Scene12_TheKotlinGapScene() {
                     style = MaterialTheme.typography.h5,
                     textAlign = TextAlign.Center,
                 )
-                state.AnimatedVisibility(
-                    visible = { it >= 1 },
-                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Spacer(Modifier.height(16.dp))
-                        Text(
-                            "Trusted Computing Base: the code, tools, and assumptions you must trust without proof for your guarantees to hold",
-                            style = MaterialTheme.typography.h6,
-                            color = highlight,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(horizontal = 32.dp),
-                        )
-                    }
-                }
+                Spacer(Modifier.height(20.dp))
+                Text(
+                    "Trusted Computing Base: the code, tools, and assumptions\nyou must trust without proof for your guarantees to hold",
+                    style = MaterialTheme.typography.h5,
+                    color = highlight,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .padding(horizontal = 24.dp)
+                        .graphicsLayer { alpha = revealAlpha },
+                )
             }
         }
     }
