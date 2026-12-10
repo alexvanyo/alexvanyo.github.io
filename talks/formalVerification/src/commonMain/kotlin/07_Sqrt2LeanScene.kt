@@ -137,9 +137,7 @@ fun StoryboardBuilder.Scene07_Sqrt2LeanScene() {
         val highlightedCode = remember(codeStyle) {
             SQRT2_STEPS.map { it.code.highlightLean(codeStyle) }
         }
-        val highlightedComments = remember(codeStyle) {
-            SQRT2_STEPS.map { it.comment.highlightLean(codeStyle) }
-        }
+        val commentColor = MaterialTheme.colors.onSurface.copy(alpha = 0.88f)
         val codeTextStyle = TextStyle(
             fontFamily = monoFont,
             fontSize = 11.sp,
@@ -237,8 +235,9 @@ fun StoryboardBuilder.Scene07_Sqrt2LeanScene() {
                                     modifier = Modifier.weight(1.32f),
                                 )
                                 Text(
-                                    text = highlightedComments[index],
+                                    text = SQRT2_STEPS[index].comment,
                                     style = codeTextStyle,
+                                    color = commentColor,
                                     modifier = Modifier.weight(1f),
                                 )
                             }

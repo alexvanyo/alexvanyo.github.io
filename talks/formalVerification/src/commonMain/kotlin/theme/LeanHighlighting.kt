@@ -17,7 +17,7 @@ val PROOF_IMPL_STYLE = SpanStyle(
 )
 
 private val LEAN_KEYWORDS = setOf(
-    "theorem", "lemma", "def", "abbrev", "structure", "inductive", "class", "instance",
+    "theorem", "lemma", "def", "abbrev", "structure", "inductive", "class", "instance", "deriving",
     "prefix", "infix", "infixl", "infixr", "notation",
     "termination_by", "decreasing_by",
     "by", "have", "show", "obtain", "rcases", "cases", "induction", "with", "at",
@@ -34,7 +34,7 @@ private val LEAN_TACTICS = setOf(
 
 private val LEAN_TYPES = setOf(
     "Nat", "Int", "Int32", "Int64", "UInt32", "UInt64", "BitVec", "Float", "Bool", "String",
-    "List", "Array", "Option", "Prop", "Type", "Sort", "True", "False", "Unit",
+    "List", "Array", "Option", "Prop", "Type", "Sort", "True", "False", "Unit", "BEq",
     "Real", "Rat", "Even", "Irrational", "Membership", "Sqrt", "ℕ", "ℤ", "ℚ", "ℝ",
 )
 

@@ -32,7 +32,7 @@ import theme.jetBrainsMono
 @OptIn(ExperimentalTransitionApi::class)
 fun StoryboardBuilder.Scene21_1_Workflow3TheoryScene() {
     scene(
-        frameCount = 4,
+        frameCount = 5,
         enterTransition = SceneEnter(Alignment.CenterEnd),
         exitTransition = SceneExit(Alignment.CenterEnd),
     ) {
@@ -58,12 +58,17 @@ fun StoryboardBuilder.Scene21_1_Workflow3TheoryScene() {
             Spacer(Modifier.height(24.dp))
 
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                BulletText(
-                    "JVM bytecode is a concrete description of what a program will do post-compilation",
-                    style = MaterialTheme.typography.h5,
-                )
                 state.AnimatedVisibility(
                     visible = { it >= 1 },
+                    enter = expandVertically(expandFrom = Alignment.Top),
+                ) {
+                    BulletText(
+                        "JVM bytecode is a concrete description of what a program will do post-compilation",
+                        style = MaterialTheme.typography.h5,
+                    )
+                }
+                state.AnimatedVisibility(
+                    visible = { it >= 2 },
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
@@ -72,7 +77,7 @@ fun StoryboardBuilder.Scene21_1_Workflow3TheoryScene() {
                     )
                 }
                 state.AnimatedVisibility(
-                    visible = { it >= 2 },
+                    visible = { it >= 3 },
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
@@ -86,7 +91,7 @@ fun StoryboardBuilder.Scene21_1_Workflow3TheoryScene() {
             Spacer(Modifier.weight(1f))
 
             state.AnimatedVisibility(
-                visible = { it >= 3 },
+                visible = { it >= 4 },
                 enter = expandVertically(expandFrom = Alignment.Top),
             ) {
                 Row(

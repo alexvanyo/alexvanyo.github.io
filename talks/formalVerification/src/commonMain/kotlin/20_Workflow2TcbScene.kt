@@ -26,7 +26,7 @@ fun StoryboardBuilder.Scene20_Workflow2TcbScene() {
                 style = MaterialTheme.typography.h5,
             )
             BulletText(
-                "Trade-off: experimental backend, constrained Lean/Kotlin subset, ART/ARM64 tuning needed",
+                "Trade-off: need trusted Lean-to-Kotlin backend and constrained Lean/Kotlin subset",
                 style = MaterialTheme.typography.h5,
             )
         }

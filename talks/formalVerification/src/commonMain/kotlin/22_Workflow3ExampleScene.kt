@@ -1,8 +1,7 @@
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.ExperimentalTransitionApi
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.createChildTransition
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -110,8 +110,10 @@ fun StoryboardBuilder.Scene22_Workflow3ExampleScene() {
         val card1Bg by animateColorAsState(if (step == 0) activeBg else inactiveBg)
         val card2Border by animateColorAsState(if (step == 1) highlight else inactiveBorder)
         val card2Bg by animateColorAsState(if (step == 1) activeBg else inactiveBg)
+        val card2Alpha by animateFloatAsState(if (step >= 1) 1f else 0f)
         val card3Border by animateColorAsState(if (step >= 2) highlight else inactiveBorder)
         val card3Bg by animateColorAsState(if (step >= 2) activeBg else inactiveBg)
+        val card3Alpha by animateFloatAsState(if (step >= 2) 1f else 0f)
 
         val codeTextStyle = TextStyle(
             fontFamily = monoFont,
@@ -176,61 +178,54 @@ fun StoryboardBuilder.Scene22_Workflow3ExampleScene() {
                         }
                     }
 
-                    state.AnimatedVisibility(
-                        visible = { it >= 1 },
-                        enter = fadeIn(),
-                    ) {
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(8.dp),
-                            backgroundColor = card2Bg,
-                            border = BorderStroke(if (step == 1) 1.5.dp else 1.dp, card2Border),
-                            elevation = 0.dp,
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(5.dp),
-                            ) {
-                                Text(
-                                    "2. Lifted JVM Bytecode",
-                                    style = MaterialTheme.typography.subtitle2,
-                                    color = highlight,
-                                )
-                                Text(
-                                    text = bytecodeCode,
-                                    style = codeTextStyle,
-                                )
-                            }
-                        }
-                    }
-                }
-
-                state.AnimatedVisibility(
-                    visible = { it >= 2 },
-                    enter = fadeIn(),
-                    modifier = Modifier.weight(1.1f),
-                ) {
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .graphicsLayer { alpha = card2Alpha },
                         shape = RoundedCornerShape(8.dp),
-                        backgroundColor = card3Bg,
-                        border = BorderStroke(if (step >= 2) 1.5.dp else 1.dp, card3Border),
+                        backgroundColor = card2Bg,
+                        border = BorderStroke(if (step == 1) 1.5.dp else 1.dp, card2Border),
                         elevation = 0.dp,
                     ) {
                         Column(
-                            modifier = Modifier.padding(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.padding(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(5.dp),
                         ) {
                             Text(
-                                "3. Lean Model & JVM Proofs",
+                                "2. Lifted JVM Bytecode",
                                 style = MaterialTheme.typography.subtitle2,
                                 color = highlight,
                             )
                             Text(
-                                text = theoremsCode,
+                                text = bytecodeCode,
                                 style = codeTextStyle,
                             )
                         }
+                    }
+                }
+
+                Card(
+                    modifier = Modifier
+                        .weight(1.1f)
+                        .graphicsLayer { alpha = card3Alpha },
+                    shape = RoundedCornerShape(8.dp),
+                    backgroundColor = card3Bg,
+                    border = BorderStroke(if (step >= 2) 1.5.dp else 1.dp, card3Border),
+                    elevation = 0.dp,
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            "3. Lean Model & JVM Proofs",
+                            style = MaterialTheme.typography.subtitle2,
+                            color = highlight,
+                        )
+                        Text(
+                            text = theoremsCode,
+                            style = codeTextStyle,
+                        )
                     }
                 }
             }

@@ -12,10 +12,8 @@ import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import components.BulletText
@@ -96,31 +94,16 @@ fun StoryboardBuilder.Scene18_Workflow2PerfLoopScene() {
                     visible = { it >= 4 },
                     enter = expandVertically(expandFrom = Alignment.Top),
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        BulletText(
-                            buildAnnotatedString {
-                                append("Vectorized bitmask iteration (")
-                                withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
-                                    append("countTrailingZeroBits() ushr 3")
-                                }
-                                append(")")
-                            },
-                            style = MaterialTheme.typography.h5,
-                        )
-                        Text(
-                            buildAnnotatedString {
-                                append("Merged in AndroidX: ")
-                                withLink(
-                                    LinkAnnotation.Url("https://android-review.googlesource.com/c/platform/frameworks/support/+/4358867")
-                                ) { append("aosp/4358867") }
-                                append(" & ")
-                                withLink(
-                                    LinkAnnotation.Url("https://android-review.googlesource.com/c/platform/frameworks/support/+/4335656")
-                                ) { append("aosp/4335656") }
-                            },
-                            style = MaterialTheme.typography.body1,
-                        )
-                    }
+                    BulletText(
+                        buildAnnotatedString {
+                            append("Vectorized bitmask iteration (")
+                            withStyle(SpanStyle(fontFamily = jetBrainsMono)) {
+                                append("countTrailingZeroBits() ushr 3")
+                            }
+                            append(")")
+                        },
+                        style = MaterialTheme.typography.h5,
+                    )
                 }
             }
         }

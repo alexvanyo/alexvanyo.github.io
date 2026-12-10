@@ -1,8 +1,6 @@
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.ExperimentalTransitionApi
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.createChildTransition
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,9 +15,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import components.BulletText
@@ -40,10 +40,12 @@ fun StoryboardBuilder.Scene12_1_BeyondOneTimeProofsScene() {
         val highlight = LocalHighlightColor.current.invoke()
         val mutedBorder = Color.Gray.copy(alpha = 0.45f)
         val mutedText = MaterialTheme.colors.onSurface.copy(alpha = 0.78f)
+        val rightCardAlpha by animateFloatAsState(if (state.currentState >= 1) 1f else 0f)
+        val takeawayAlpha by animateFloatAsState(if (state.currentState >= 2) 1f else 0f)
 
         SceneCaption {
             Text(
-                "Pause before jumping into workflows to reframe what formal verification is actually for. " +
+                "Pause before jumping into Workflow 2 to reframe what formal verification is actually for. " +
                     "People usually imagine formal verification as a one-time audit on frozen code: prove it once, then never dare touch it again. " +
                     "When LLMs can update proof bodies quickly and the proof body isn't in the Trusted Computing Base, proofs become something much better: " +
                     "a living safety net for making iterative changes to real codebases."
@@ -98,57 +100,50 @@ fun StoryboardBuilder.Scene12_1_BeyondOneTimeProofsScene() {
                     }
                 }
 
-                state.AnimatedVisibility(
-                    visible = { it >= 1 },
-                    enter = fadeIn(),
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .graphicsLayer { alpha = rightCardAlpha },
+                    shape = RoundedCornerShape(10.dp),
+                    backgroundColor = highlight.copy(alpha = 0.08f),
+                    border = BorderStroke(1.5.dp, highlight),
+                    elevation = 0.dp,
                 ) {
-                    Card(
-                        modifier = Modifier.fillMaxSize(),
-                        shape = RoundedCornerShape(10.dp),
-                        backgroundColor = highlight.copy(alpha = 0.08f),
-                        border = BorderStroke(1.5.dp, highlight),
-                        elevation = 0.dp,
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
-                        Column(
-                            modifier = Modifier.padding(20.dp),
-                            verticalArrangement = Arrangement.spacedBy(14.dp),
-                        ) {
-                            Text(
-                                "Iterative changes with proofs",
-                                style = MaterialTheme.typography.h5,
-                                fontWeight = FontWeight.Medium,
-                                color = highlight,
-                            )
-                            BulletText(
-                                "Keep the theorem (spec) fixed as a permanent contract",
-                                style = MaterialTheme.typography.h6,
-                            )
-                            BulletText(
-                                "Refactor, simplify, or optimize the implementation freely",
-                                style = MaterialTheme.typography.h6,
-                            )
-                            BulletText(
-                                "Re-prove on every change: Lean catches regressions mechanically",
-                                style = MaterialTheme.typography.h6,
-                            )
-                        }
+                        Text(
+                            "Iterative changes with proofs",
+                            style = MaterialTheme.typography.h5,
+                            fontWeight = FontWeight.Medium,
+                            color = highlight,
+                        )
+                        BulletText(
+                            "Keep the theorem (spec) fixed as a permanent contract",
+                            style = MaterialTheme.typography.h6,
+                        )
+                        BulletText(
+                            "Refactor, simplify, or optimize the implementation freely",
+                            style = MaterialTheme.typography.h6,
+                        )
+                        BulletText(
+                            "Re-prove on every change: Lean catches regressions mechanically",
+                            style = MaterialTheme.typography.h6,
+                        )
                     }
                 }
             }
 
             Spacer(Modifier.height(20.dp))
 
-            state.AnimatedVisibility(
-                visible = { it >= 2 },
-                enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
-            ) {
-                Text(
-                    "Proofs turn from a one-time stamp into a living safety net for changing code",
-                    style = MaterialTheme.typography.h5,
-                    color = highlight,
-                )
-            }
+            Text(
+                "Proofs turn from a one-time stamp into a living safety net for changing code",
+                style = MaterialTheme.typography.h5,
+                color = highlight,
+                modifier = Modifier.graphicsLayer { alpha = takeawayAlpha },
+            )
         }
     }
 }

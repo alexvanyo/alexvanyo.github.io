@@ -20,14 +20,19 @@ import theme.highlightLean
 import theme.jetBrainsMono
 
 private val MERGESORT_LEAN = """
-def merge : List Nat → List Nat → List Nat
+structure Item where
+  key : Nat
+  value : String
+deriving BEq
+
+def merge : List Item → List Item → List Item
   | [], ys => ys
   | xs, [] => xs
   | x :: xs, y :: ys =>
-    if x ≤ y then x :: merge xs (y :: ys)
+    if x.key ≤ y.key then x :: merge xs (y :: ys)
     else y :: merge (x :: xs) ys
 
-def mergesort (xs : List Nat) : List Nat :=
+def mergesort (xs : List Item) : List Item :=
   if h : xs.length ≤ 1 then xs
   else
     let mid := xs.length / 2
@@ -60,14 +65,14 @@ fun StoryboardBuilder.Scene08_MergesortImplScene() {
                 "From math to code: Mergesort",
                 style = MaterialTheme.typography.h3,
             )
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(20.dp))
 
             Text(
                 text = highlightedCode,
                 style = TextStyle(
                     fontFamily = monoFont,
-                    fontSize = 17.sp,
-                    lineHeight = 26.sp,
+                    fontSize = 14.5.sp,
+                    lineHeight = 20.5.sp,
                 ),
             )
         }

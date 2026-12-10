@@ -140,7 +140,7 @@ fun StoryboardBuilder.Scene12_2_IterativeChangesLoopScene() {
                                 end = step2Box,
                                 endAlignment = Alignment.CenterStart,
                                 color = highlight,
-                                head = LineEnd.Triangle(size = 12.dp, color = highlight),
+                                lineEndSize = 12.dp,
                             )
                         } else null,
                         if (step2Box.coordinates != null && step3Box.coordinates != null) {
@@ -150,7 +150,7 @@ fun StoryboardBuilder.Scene12_2_IterativeChangesLoopScene() {
                                 end = step3Box,
                                 endAlignment = Alignment.CenterStart,
                                 color = highlight,
-                                head = LineEnd.Triangle(size = 12.dp, color = highlight),
+                                lineEndSize = 12.dp,
                             )
                         } else null,
                         if (step3Box.coordinates != null && step4Box.coordinates != null) {
@@ -160,7 +160,7 @@ fun StoryboardBuilder.Scene12_2_IterativeChangesLoopScene() {
                                 end = step4Box,
                                 endAlignment = Alignment.CenterStart,
                                 color = highlight,
-                                head = LineEnd.Triangle(size = 12.dp, color = highlight),
+                                lineEndSize = 12.dp,
                             )
                         } else null,
                     ),
