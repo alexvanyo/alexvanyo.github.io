@@ -155,7 +155,7 @@ fun StoryboardBuilder.Scene18_1_Workflow2BackToKotlinScene() {
                     enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
                 ) {
                     BulletText(
-                        "All proven optimizations were reapplied back to the direct Kotlin sources",
+                        "All proven optimizations were reapplied back to the direct Kotlin sources (Workflow 1)",
                         style = MaterialTheme.typography.h5,
                         color = highlight,
                     )
