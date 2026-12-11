@@ -1,8 +1,6 @@
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.ExperimentalTransitionApi
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.createChildTransition
-import androidx.compose.animation.expandVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -46,6 +44,7 @@ fun StoryboardBuilder.Scene24_5_GotchaLanguageSemanticsScene() {
         val monoFont = jetBrainsMono
         val card2Alpha by animateFloatAsState(if (state.currentState >= 1) 1f else 0f)
         val card3Alpha by animateFloatAsState(if (state.currentState >= 2) 1f else 0f)
+        val takeawayAlpha by animateFloatAsState(if (state.currentState >= 3) 1f else 0f)
 
         SceneCaption {
             Text(
@@ -213,16 +212,12 @@ fun StoryboardBuilder.Scene24_5_GotchaLanguageSemanticsScene() {
 
             Spacer(Modifier.height(16.dp))
 
-            state.AnimatedVisibility(
-                visible = { it >= 3 },
-                enter = expandVertically(expandFrom = Alignment.Top),
-            ) {
-                BulletText(
-                    "Match the target language's exact operator semantics, or you're verifying a different language",
-                    style = MaterialTheme.typography.h6,
-                    color = highlight,
-                )
-            }
+            BulletText(
+                "Match the target language's exact operator semantics, or you're verifying a different language",
+                style = MaterialTheme.typography.h6,
+                color = highlight,
+                modifier = Modifier.graphicsLayer { alpha = takeawayAlpha },
+            )
         }
     }
 }
