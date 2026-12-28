@@ -45,7 +45,7 @@ val darkColors = darkColors(
 
 val lightColors = lightColors(
     background = Color.Black,
-    primary = Color(0xffffff9d),
+    primary = Color(0xff0b57d0),
     secondary = Color(0xffb1c8e9),
 )
 

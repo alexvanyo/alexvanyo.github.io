@@ -14,9 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -36,7 +34,6 @@ fun StoryboardBuilder.Scene05_MeetLeanScene() {
         exitTransition = SceneExit(Alignment.CenterEnd),
     ) {
         val state = transition.createChildTransition { it.toValue() }
-        val highlight = LocalHighlightColor.current.invoke()
 
         SceneCaption {
             Text(
@@ -53,15 +50,7 @@ fun StoryboardBuilder.Scene05_MeetLeanScene() {
                 text = buildAnnotatedString {
                     append("Lean 4 (")
                     withLink(
-                        LinkAnnotation.Url(
-                            url = "https://lean-lang.org",
-                            styles = TextLinkStyles(
-                                style = SpanStyle(
-                                    color = highlight,
-                                    textDecoration = TextDecoration.Underline,
-                                ),
-                            ),
-                        ),
+                        LinkAnnotation.Url("https://lean-lang.org"),
                     ) {
                         append("lean-lang.org")
                     }
